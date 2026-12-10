@@ -413,7 +413,7 @@ private fun LogoutDialog(onCancel: () -> Unit, onConfirm: () -> Unit) {
                     Button(
                         onClick = onCancel,
                         modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(6.dp),
+                        shape = RoundedCornerShape(28.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.surfaceVariant,
                             contentColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -422,7 +422,7 @@ private fun LogoutDialog(onCancel: () -> Unit, onConfirm: () -> Unit) {
                     Button(
                         onClick = onConfirm,
                         modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(6.dp),
+                        shape = RoundedCornerShape(28.dp),
                         contentPadding = PaddingValues(horizontal = 8.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.primary,

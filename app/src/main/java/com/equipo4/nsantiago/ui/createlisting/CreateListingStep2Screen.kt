@@ -190,7 +190,7 @@ fun CreateListingStep2Screen(
                 Button(
                     onClick = onContinue,
                     enabled = state.isStep2Valid,
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(28.dp),
                     modifier = Modifier.fillMaxWidth().padding(16.dp).height(48.dp)
                 ) { Text(stringResource(R.string.create_listing_continue), fontWeight = FontWeight.SemiBold) }
                 NSantiagoBottomBar(selectedTab = 3, onTabSelected = onTab)
@@ -462,7 +462,7 @@ fun CreateListingStep2Screen(
                                     disabledContainerColor = success.container, disabledContentColor = success.content
                                 )
                             } else ButtonDefaults.buttonColors(),
-                            shape = RoundedCornerShape(8.dp), modifier = Modifier.weight(1f)
+                            shape = RoundedCornerShape(28.dp), modifier = Modifier.weight(1f)
                         ) {
                             if (state.locationConfirmed) {
                                 Icon(Icons.Default.CheckCircle, null, Modifier.size(18.dp))
@@ -477,7 +477,7 @@ fun CreateListingStep2Screen(
                         }
                         OutlinedButton(
                             onClick = { editing = !editing },
-                            shape = RoundedCornerShape(8.dp), modifier = Modifier.weight(1f)
+                            shape = RoundedCornerShape(28.dp), modifier = Modifier.weight(1f)
                         ) { Text(stringResource(R.string.create_listing_correct)) }
                     }
                 }

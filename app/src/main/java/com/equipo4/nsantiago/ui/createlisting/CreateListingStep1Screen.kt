@@ -59,7 +59,7 @@ fun CreateListingStep1Screen(
                 Button(
                     onClick = onContinue,
                     enabled = state.isStep1Valid,
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(28.dp),
                     modifier = Modifier.fillMaxWidth().padding(16.dp).height(48.dp)
                 ) { Text(stringResource(R.string.create_listing_continue), fontWeight = FontWeight.SemiBold) }
                 NSantiagoBottomBar(selectedTab = 3, onTabSelected = onTab)

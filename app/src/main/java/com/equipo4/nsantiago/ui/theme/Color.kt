@@ -23,20 +23,27 @@ val ReportGreenBg = Color(0xFFDCFCE7)
 val ReportGreenText = Color(0xFF15803D)
 val ReportGreenIcon = Color(0xFF16A34A)
 
-// --- PALETA N'SANTIAGO MODO CLARO ---
-val NSantiagoPrimaryLight = Color(0xFF0B2C4D)
-val NSantiagoOnPrimaryLight = Color.White
-val NSantiagoBgLight = Color(0xFFF8F9FA)
-val NSantiagoSurfaceLight = Color.White
-val NSantiagoOnSurfaceLight = Color(0xFF1F2937)
-val NSantiagoOnSurfaceVariantLight = Color(0xFF6B7280)
-val NSantiagoOutlineLight = Color(0xFFE5E7EB)
+// --- PALETA N'SANTIAGO (naranja + azul marino) ---
+val NSantiagoOrange = Color(0xFFEE6A2B)
+val NSantiagoOrangeDark = Color(0xFFD9561A)
+val NSantiagoNavy = Color(0xFF0F2540)
+val NSantiagoNavyDeep = Color(0xFF0A1A2E)
+val NSantiagoNavySoft = Color(0xFF3A4F6E)
 
-// --- PALETA N'SANTIAGO MODO OSCURO ---
-val NSantiagoPrimaryDark = Color(0xFF3880FF)
+// --- MODO CLARO ---
+val NSantiagoPrimaryLight = NSantiagoOrange
+val NSantiagoOnPrimaryLight = Color.White
+val NSantiagoBgLight = Color(0xFFF6F7F9)
+val NSantiagoSurfaceLight = Color.White
+val NSantiagoOnSurfaceLight = NSantiagoNavy
+val NSantiagoOnSurfaceVariantLight = Color(0xFF64708A)
+val NSantiagoOutlineLight = Color(0xFFE4E8EE)
+
+// --- MODO OSCURO ---
+val NSantiagoPrimaryDark = NSantiagoOrange
 val NSantiagoOnPrimaryDark = Color.White
-val NSantiagoBgDark = Color(0xFF0F1318)
-val NSantiagoSurfaceDark = Color(0xFF161B22)
+val NSantiagoBgDark = NSantiagoNavyDeep
+val NSantiagoSurfaceDark = NSantiagoNavy
 val NSantiagoOnSurfaceDark = Color(0xFFF1F5F9)
-val NSantiagoOnSurfaceVariantDark = Color(0xFF94A3B8)
-val NSantiagoOutlineDark = Color(0xFF2A3441)
+val NSantiagoOnSurfaceVariantDark = Color(0xFF9FB0C8)
+val NSantiagoOutlineDark = Color(0xFF2C4468)

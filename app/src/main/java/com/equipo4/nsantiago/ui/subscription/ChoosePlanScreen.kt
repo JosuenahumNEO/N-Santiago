@@ -253,7 +253,7 @@ private fun PlanCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(28.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = if (plan.isFreeTrial) Color(0xFF16A34A) else SubscriptionColors.brand
                     )

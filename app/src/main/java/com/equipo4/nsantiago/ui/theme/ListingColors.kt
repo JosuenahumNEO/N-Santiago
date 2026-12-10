@@ -26,7 +26,7 @@ private fun palette(tone: NoticeTone, isDark: Boolean): TagColors = if (isDark) 
         NoticeTone.WARNING -> TagColors(Color(0xFFFFF1E0), Color(0xFFC2620A))
         NoticeTone.SUCCESS -> TagColors(Color(0xFFE3F5EA), Color(0xFF1F7A45))
         NoticeTone.DANGER -> TagColors(Color(0xFFFDE8E8), Color(0xFFC62828))
-        NoticeTone.INFO -> TagColors(Color(0xFFE8F0F8), Color(0xFF34597F))
+        NoticeTone.INFO -> TagColors(Color(0xFFE3EAF3), Color(0xFF0F2540))
         NoticeTone.NEUTRAL -> TagColors(Color(0xFFEEF0F3), Color(0xFF566070))
     }
 }
@@ -52,7 +52,7 @@ fun listingStatusColors(status: ListingStatus?): TagColors = noticeColors(status
 
 /** Color de acento (botones principales) del módulo de administración: azul del Figma. */
 @Composable
-fun adminAccent(): Color = Color(0xFF41688F)
+fun adminAccent(): Color = Color(0xFFEE6A2B)
 
 @Composable
 fun onAdminAccent(): Color = Color.White

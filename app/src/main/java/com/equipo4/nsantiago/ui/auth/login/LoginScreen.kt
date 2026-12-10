@@ -36,6 +36,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.equipo4.nsantiago.R
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.ContentScale
+import com.equipo4.nsantiago.ui.common.NSantiagoLogo
+import com.equipo4.nsantiago.ui.theme.NSantiagoNavy
+import com.equipo4.nsantiago.ui.theme.NSantiagoNavyDeep
+import com.equipo4.nsantiago.ui.theme.NSantiagoOrange
 
 @Composable
 fun LoginScreen(
@@ -84,99 +98,97 @@ private fun LoginContent(
 ) {
     val canSubmit = uiState.isFormValid && !uiState.isLoading
     val cs = MaterialTheme.colorScheme
+    val isDark = cs.background.luminance() < 0.5f
+    val headerColor = if (isDark) NSantiagoNavyDeep else Color(0xFFF1F4FA)
 
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = cs.background
+    val fieldColors = OutlinedTextFieldDefaults.colors(
+        focusedContainerColor = cs.surface,
+        unfocusedContainerColor = cs.surface,
+        focusedBorderColor = cs.primary,
+        unfocusedBorderColor = cs.outline,
+        errorBorderColor = cs.error,
+        focusedTextColor = cs.onSurface,
+        unfocusedTextColor = cs.onSurface,
+        focusedLeadingIconColor = cs.primary,
+        unfocusedLeadingIconColor = cs.onSurface
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(headerColor)
     ) {
+        // ---------- Encabezado con el logo ----------
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 24.dp)
-                .verticalScroll(rememberScrollState()),
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(top = 20.dp, bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(44.dp))
+            NSantiagoLogo(size = 150.dp)
+        }
 
-            Image(
-                painter = painterResource(id = R.drawable.ic_nsantiago_logo),
-                contentDescription = "NSantiago Logo",
-                modifier = Modifier.size(width = 60.dp, height = 59.dp)
-            )
+        // ---------- Hoja blanca con el formulario ----------
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            shape = RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp),
+            color = cs.background
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 24.dp)
+                    .navigationBarsPadding()
+                    .imePadding(),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Spacer(modifier = Modifier.height(28.dp))
 
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = "¡BIENVENIDO A N'SANTIAGO!",
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Normal,
-                fontFamily = FontFamily.Serif,
-                color = cs.onSurface
-            )
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            Text(
-                text = "Inicio de Sesión",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = cs.onSurface
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            HorizontalDivider(color = cs.outlineVariant, thickness = 1.dp)
-
-            Spacer(modifier = Modifier.height(28.dp))
-
-            // Campo Correo
-            Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "Correo:",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
+                    text = "Inicia sesión",
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold,
                     color = cs.onSurface
                 )
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = "Bienvenido de nuevo ♡",
+                    fontSize = 14.sp,
+                    color = cs.onSurface
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Campo Correo
                 OutlinedTextField(
                     value = uiState.email,
                     onValueChange = onEmailChange,
-                    placeholder = { Text("email@domain.com", color = cs.onSurfaceVariant) },
+                    placeholder = { Text("Correo electrónico", color = cs.onSurfaceVariant) },
+                    leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
                     singleLine = true,
                     enabled = !uiState.isLoading,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Email,
                         imeAction = ImeAction.Next
                     ),
-                    shape = RoundedCornerShape(8.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = cs.surfaceVariant,
-                        unfocusedContainerColor = cs.surfaceVariant,
-                        focusedBorderColor = cs.primary,
-                        unfocusedBorderColor = cs.outlineVariant,
-                        focusedTextColor = cs.onSurface,
-                        unfocusedTextColor = cs.onSurface
-                    ),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = fieldColors,
                     isError = uiState.email.isNotEmpty() && !uiState.isEmailValid,
                     modifier = Modifier.fillMaxWidth()
                 )
-            }
 
-            Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
-            // Campo Contraseña
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = "Contraseña:",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = cs.onSurface
-                )
-                Spacer(modifier = Modifier.height(6.dp))
+                // Campo Contraseña
                 OutlinedTextField(
                     value = uiState.password,
                     onValueChange = onPasswordChange,
-                    placeholder = { Text("***************", color = cs.onSurfaceVariant) },
+                    placeholder = { Text("Contraseña", color = cs.onSurfaceVariant) },
+                    leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
                     singleLine = true,
                     enabled = !uiState.isLoading,
                     visualTransformation = if (uiState.isPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
@@ -196,156 +208,133 @@ private fun LoginContent(
                     keyboardActions = KeyboardActions(
                         onDone = { if (canSubmit) onLoginClick() }
                     ),
-                    shape = RoundedCornerShape(8.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = cs.surfaceVariant,
-                        unfocusedContainerColor = cs.surfaceVariant,
-                        focusedBorderColor = cs.primary,
-                        unfocusedBorderColor = cs.outlineVariant,
-                        focusedTextColor = cs.onSurface,
-                        unfocusedTextColor = cs.onSurface
-                    ),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = fieldColors,
                     modifier = Modifier.fillMaxWidth()
                 )
-            }
 
-            Spacer(modifier = Modifier.height(10.dp))
-
-            if (uiState.errorMessage != null) {
-                Text(
-                    text = uiState.errorMessage!!,
-                    color = cs.error,
-                    fontSize = 13.sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 4.dp)
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-            }
-
-            // Enlace "¿Olvidaste tu contraseña?"
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center
-            ) {
-                Text(
-                    text = buildAnnotatedString {
-                        withStyle(style = SpanStyle(color = cs.onSurfaceVariant)) {
-                            append("¿Olvidaste tu contraseña?. ")
-                        }
-                        withStyle(style = SpanStyle(color = cs.primary, fontWeight = FontWeight.Bold)) {
-                            append("Recuperar contraseña")
-                        }
-                    },
-                    fontSize = 12.sp,
-                    modifier = Modifier.clickable { onForgotPasswordClick() }
-                )
-            }
-
-            Spacer(modifier = Modifier.height(18.dp))
-
-            // Botón "Entrar"
-            Button(
-                onClick = onLoginClick,
-                enabled = canSubmit,
-                shape = RoundedCornerShape(8.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = cs.primary,
-                    disabledContainerColor = cs.primary.copy(alpha = 0.5f),
-                    contentColor = cs.onPrimary,
-                    disabledContentColor = cs.onPrimary
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(40.dp)
-            ) {
-                if (uiState.isLoading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
-                        color = cs.onPrimary,
-                        strokeWidth = 2.dp
-                    )
-                } else {
+                if (uiState.errorMessage != null) {
+                    Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Entrar",
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold
+                        text = uiState.errorMessage!!,
+                        color = cs.error,
+                        fontSize = 13.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
-            }
 
-            Spacer(modifier = Modifier.height(18.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
-            // Divisor "o"
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                HorizontalDivider(modifier = Modifier.weight(1f), color = cs.outlineVariant)
+                // Enlace "¿Olvidaste tu contraseña?"
                 Text(
-                    text = "o",
-                    fontSize = 14.sp,
-                    color = cs.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 12.dp)
+                    text = "¿Olvidaste tu contraseña?",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = cs.primary,
+                    modifier = Modifier
+                        .align(Alignment.End)
+                        .clickable { onForgotPasswordClick() }
+                        .padding(vertical = 4.dp)
                 )
-                HorizontalDivider(modifier = Modifier.weight(1f), color = cs.outlineVariant)
-            }
 
-            Spacer(modifier = Modifier.height(18.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
-            // Botón "Continuar con Google"
-            Button(
-                onClick = onGoogleLoginClick,
-                enabled = !uiState.isLoading,
-                shape = RoundedCornerShape(8.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = cs.surfaceVariant,
-                    contentColor = cs.onSurface
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(40.dp)
-            ) {
+                // Botón "Iniciar sesión" (naranja)
+                Button(
+                    onClick = onLoginClick,
+                    enabled = canSubmit,
+                    shape = RoundedCornerShape(28.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = cs.primary,
+                        disabledContainerColor = cs.primary.copy(alpha = 0.5f),
+                        contentColor = cs.onPrimary,
+                        disabledContentColor = cs.onPrimary
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                ) {
+                    if (uiState.isLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(22.dp),
+                            color = cs.onPrimary,
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Text(
+                            text = "Iniciar sesión",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(18.dp))
+
+                // Divisor "o continúa con"
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    HorizontalDivider(modifier = Modifier.weight(1f), color = cs.outlineVariant)
+                    Text(
+                        text = "o continúa con",
+                        fontSize = 12.sp,
+                        color = cs.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 12.dp)
+                    )
+                    HorizontalDivider(modifier = Modifier.weight(1f), color = cs.outlineVariant)
+                }
+
+                Spacer(modifier = Modifier.height(18.dp))
+
+                // Botón Google (borde gris, fondo blanco)
+                OutlinedButton(
+                    onClick = onGoogleLoginClick,
+                    enabled = !uiState.isLoading,
+                    shape = RoundedCornerShape(28.dp),
+                    border = BorderStroke(1.dp, cs.outline),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = cs.surface,
+                        contentColor = cs.onSurface
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.ic_google),
                         contentDescription = "Logo Google",
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(22.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = "Continuar con Google",
+                        text = "Google",
                         fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = cs.onSurface
+                        fontWeight = FontWeight.Medium
                     )
                 }
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                Text(
+                    text = buildAnnotatedString {
+                        withStyle(style = SpanStyle(color = cs.onSurface)) {
+                            append("¿No tienes cuenta? ")
+                        }
+                        withStyle(style = SpanStyle(color = cs.primary, fontWeight = FontWeight.SemiBold)) {
+                            append("Crear cuenta")
+                        }
+                    },
+                    fontSize = 14.sp,
+                    modifier = Modifier
+                        .clickable { onRegisterClick() }
+                        .padding(vertical = 4.dp)
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
             }
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            HorizontalDivider(color = cs.outlineVariant, thickness = 1.dp)
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(
-                text = buildAnnotatedString {
-                    withStyle(style = SpanStyle(color = cs.onSurfaceVariant)) {
-                        append("No tengo cuenta. ")
-                    }
-                    withStyle(style = SpanStyle(color = cs.primary, fontWeight = FontWeight.Bold)) {
-                        append("Registrarme")
-                    }
-                },
-                fontSize = 12.sp,
-                modifier = Modifier.clickable { onRegisterClick() }
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 }

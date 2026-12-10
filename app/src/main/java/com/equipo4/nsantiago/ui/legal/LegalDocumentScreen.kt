@@ -278,7 +278,7 @@ fun LegalDocumentScreen(
                         OutlinedButton(
                             onClick = scrollToTop,
                             modifier = Modifier.align(Alignment.CenterHorizontally),
-                            shape = RoundedCornerShape(20.dp),
+                            shape = RoundedCornerShape(28.dp),
                             border = ButtonDefaults.outlinedButtonBorder.copy(
                                 brush = androidx.compose.ui.graphics.SolidColor(MaterialTheme.colorScheme.outline)
                             )

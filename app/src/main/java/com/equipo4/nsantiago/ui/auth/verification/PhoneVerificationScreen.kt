@@ -180,7 +180,7 @@ private fun VerificationInputContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(46.dp),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(28.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = PrimaryNavy,
                         contentColor = Color.White

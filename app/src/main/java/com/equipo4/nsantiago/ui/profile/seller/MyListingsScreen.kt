@@ -212,7 +212,7 @@ private fun HeaderSection(
         // Botón "Crear anuncio +"
         Button(
             onClick = onCreateListingClick,
-            shape = RoundedCornerShape(8.dp),
+            shape = RoundedCornerShape(28.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = PrimaryButtonBg,
                 contentColor = Color.White

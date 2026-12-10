@@ -319,7 +319,7 @@ private fun SignUpFormContent(
             Button(
                 onClick = onSubmit,
                 enabled = uiState.areFieldsValid,
-                shape = RoundedCornerShape(8.dp),
+                shape = RoundedCornerShape(28.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = cs.primary,
                     disabledContainerColor = cs.primary.copy(alpha = 0.5f),
@@ -357,7 +357,7 @@ private fun SignUpFormContent(
             Button(
                 onClick = onGoogleLoginClick,
                 enabled = !uiState.isLoading,
-                shape = RoundedCornerShape(8.dp),
+                shape = RoundedCornerShape(28.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = cs.surfaceVariant,
                     contentColor = cs.onSurface
@@ -591,7 +591,7 @@ private fun OtpVerificationContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(44.dp),
-            shape = RoundedCornerShape(8.dp),
+            shape = RoundedCornerShape(28.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = cs.primary,
                 disabledContainerColor = cs.primary.copy(alpha = 0.6f),

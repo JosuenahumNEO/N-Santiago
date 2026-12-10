@@ -248,7 +248,7 @@ fun EditProfileScreen(
                 Button(
                     onClick = { viewModel.saveProfile() },
                     enabled = uiState.isSaveEnabled,
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(28.dp),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp)

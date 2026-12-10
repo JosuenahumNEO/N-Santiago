@@ -318,7 +318,7 @@ fun CheckoutScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(50.dp),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(28.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = SubscriptionColors.brand,
                         disabledContainerColor = SubscriptionColors.brand.copy(alpha = 0.6f)

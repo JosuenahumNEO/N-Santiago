@@ -98,7 +98,7 @@ fun SearchFiltersScreen(
                             minSupStr = ""
                             maxSupStr = ""
                         },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(28.dp),
                         border = BorderStroke(1.dp, primaryColor),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = primaryColor),
                         modifier = Modifier.weight(1f).height(48.dp)
@@ -118,7 +118,7 @@ fun SearchFiltersScreen(
                             viewModel.applyFilters()
                             onApplySuccess()
                         },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(28.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = primaryColor, contentColor = onAdminAccent()),
                         modifier = Modifier.weight(1f).height(48.dp)
                     ) {
@@ -153,7 +153,7 @@ fun SearchFiltersScreen(
                                 s.copy(listingType = if (s.listingType == ListingType.VENTA) null else ListingType.VENTA)
                             }
                         },
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(28.dp),
                         border = BorderStroke(
                             width = if (isComprar) 1.5.dp else 1.dp,
                             color = if (isComprar) primaryColor else MaterialTheme.colorScheme.outline
@@ -179,7 +179,7 @@ fun SearchFiltersScreen(
                                 s.copy(listingType = if (s.listingType == ListingType.RENTA) null else ListingType.RENTA)
                             }
                         },
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(28.dp),
                         border = BorderStroke(
                             width = if (isRentar) 1.5.dp else 1.dp,
                             color = if (isRentar) primaryColor else MaterialTheme.colorScheme.outline
@@ -222,7 +222,7 @@ fun SearchFiltersScreen(
                                     s.copy(propertyTypes = next)
                                 }
                             },
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(28.dp),
                             border = BorderStroke(
                                 width = if (selected) 1.5.dp else 1.dp,
                                 color = if (selected) primaryColor else MaterialTheme.colorScheme.outline
@@ -486,7 +486,7 @@ private fun NumericDropdownSelector(
                                 onSelectValue(if (isSelected) null else num)
                                 expanded = false
                             },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(28.dp),
                             border = BorderStroke(1.dp, if (isSelected) primaryColor else MaterialTheme.colorScheme.outline),
                             colors = ButtonDefaults.outlinedButtonColors(
                                 containerColor = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,

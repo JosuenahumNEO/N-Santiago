@@ -236,7 +236,7 @@ fun CompleteProfileScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(46.dp),
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(28.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (isFormValid && !uiState.isLoading) PrimaryNavy else DisabledButtonBg,
                     contentColor = Color.White

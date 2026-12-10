@@ -45,6 +45,7 @@ import com.equipo4.nsantiago.data.local.SessionManager
 import com.equipo4.nsantiago.data.local.SettingsManager
 import com.equipo4.nsantiago.ui.auth.login.LoginScreen
 import com.equipo4.nsantiago.ui.auth.register.SignUpScreen
+import com.equipo4.nsantiago.ui.common.TAB_PUBLISH
 import com.equipo4.nsantiago.ui.createlisting.CreateListingPreviewScreen
 import com.equipo4.nsantiago.ui.createlisting.CreateListingStep1Screen
 import com.equipo4.nsantiago.ui.createlisting.CreateListingStep2Screen
@@ -147,6 +148,7 @@ fun NSantiagoApp() {
                 onFilterClick = {},
                 onBottomTabSelected = { index ->
                     if (index == 3) navController.navigate(AppRoutes.MY_LISTINGS)
+                    if (index == TAB_PUBLISH) navController.navigate(AppRoutes.CREATE_LISTING_GRAPH)
                 }
             )
         }
@@ -174,6 +176,7 @@ fun NSantiagoApp() {
                 },
                 onBottomTabSelected = { index ->
                     if (index == 0) navController.navigate(AppRoutes.HOME)
+                    if (index == TAB_PUBLISH) navController.navigate(AppRoutes.CREATE_LISTING_GRAPH)
                 }
             )
         }
@@ -245,7 +248,7 @@ fun NSantiagoApp() {
 
 @Composable
 private fun VisitorScreen(onIngresar: () -> Unit) {
-    val primary = 0xFF3158A8
+    val primary = 0xFFEE6A2B
 
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {

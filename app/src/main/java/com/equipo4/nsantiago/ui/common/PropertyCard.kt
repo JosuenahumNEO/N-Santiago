@@ -12,14 +12,14 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -33,11 +33,11 @@ import com.equipo4.nsantiago.domain.model.ListingType
 import com.equipo4.nsantiago.domain.model.Property
 import com.equipo4.nsantiago.domain.model.PropertyType
 import com.equipo4.nsantiago.ui.theme.nsantiagoColors
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.Locale
 import coil.compose.AsyncImage
+
+private val CardNavy = Color(0xFF0F2540)
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -49,27 +49,25 @@ fun PropertyCard(
     val totalPages = if (property.imageUrls.isNotEmpty()) property.imageUrls.size
     else property.images.ifEmpty { listOf(1) }.size
     val pagerState = rememberPagerState(pageCount = { totalPages })
-    val coroutineScope = rememberCoroutineScope()
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() },
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             PropertyImageCarousel(
                 property = property,
                 pagerState = pagerState,
-                coroutineScope = coroutineScope,
                 totalPages = totalPages,
                 onToggleSave = onToggleSave,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(210.dp)
+                    .height(180.dp)
             )
 
             PropertyInfoContent(property = property)
@@ -82,14 +80,13 @@ fun PropertyCard(
 private fun PropertyImageCarousel(
     property: Property,
     pagerState: PagerState,
-    coroutineScope: CoroutineScope,
     totalPages: Int,
     onToggleSave: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant)
     ) {
         HorizontalPager(
@@ -105,8 +102,7 @@ private fun PropertyImageCarousel(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
                 )
-            } else
-            if (imageRes != null) {
+            } else if (imageRes != null) {
                 Image(
                     painter = painterResource(id = imageRes),
                     contentDescription = null,
@@ -130,84 +126,45 @@ private fun PropertyImageCarousel(
             }
         }
 
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(12.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(Color.Black.copy(alpha = 0.6f))
-                .padding(horizontal = 10.dp, vertical = 4.dp)
-        ) {
-            Text(
-                text = "${pagerState.currentPage + 1} / $totalPages",
-                color = Color.White,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-        }
-
+        // Corazón de favoritos (círculo blanco)
         Box(
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(12.dp)
-                .size(36.dp)
+                .padding(10.dp)
+                .size(34.dp)
                 .clip(CircleShape)
-                .background(Color.Black.copy(alpha = 0.4f))
+                .background(Color.White)
                 .clickable { onToggleSave() },
             contentAlignment = Alignment.Center
         ) {
-            val bookmarkIcon = if (property.isSaved) {
-                R.drawable.ic_guardar_relleno_abajo
-            } else {
-                R.drawable.ic_guardar_abajo
-            }
             Icon(
-                painter = painterResource(id = bookmarkIcon),
+                imageVector = if (property.isSaved) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
                 contentDescription = stringResource(R.string.property_save_cd),
-                tint = Color.White,
-                modifier = Modifier
-                    .size(18.dp)
-                    .scale(if (property.isSaved) 1.45f else 1.0f)
+                tint = if (property.isSaved) MaterialTheme.colorScheme.primary else CardNavy,
+                modifier = Modifier.size(20.dp)
             )
         }
 
-        if (pagerState.currentPage > 0) {
-            IconButton(
-                onClick = {
-                    coroutineScope.launch {
-                        pagerState.animateScrollToPage(pagerState.currentPage - 1)
-                    }
-                },
+        // Puntos de la galería
+        if (totalPages > 1) {
+            Row(
                 modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .padding(start = 4.dp)
-                    .size(28.dp)
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Default.KeyboardArrowLeft,
-                    contentDescription = stringResource(R.string.common_previous),
-                    tint = Color.White
-                )
-            }
-        }
-
-        if (pagerState.currentPage < totalPages - 1) {
-            IconButton(
-                onClick = {
-                    coroutineScope.launch {
-                        pagerState.animateScrollToPage(pagerState.currentPage + 1)
-                    }
-                },
-                modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .padding(end = 4.dp)
-                    .size(28.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.KeyboardArrowRight,
-                    contentDescription = stringResource(R.string.common_next),
-                    tint = Color.White
-                )
+                val dots = minOf(totalPages, 5)
+                repeat(dots) { i ->
+                    val active = pagerState.currentPage % dots == i
+                    Box(
+                        modifier = Modifier
+                            .size(if (active) 7.dp else 5.dp)
+                            .background(
+                                if (active) Color.White else Color.White.copy(alpha = 0.55f),
+                                CircleShape
+                            )
+                    )
+                }
             }
         }
     }
@@ -222,7 +179,7 @@ private fun PropertyInfoContent(
             .fillMaxWidth()
             .padding(14.dp)
     ) {
-        // Fila 1: Precio + Tag RENTA / VENTA
+        // Precio + etiqueta RENTA / VENTA
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -249,25 +206,25 @@ private fun PropertyInfoContent(
 
             Surface(
                 color = MaterialTheme.nsantiagoColors.tagRentaBg,
-                shape = RoundedCornerShape(6.dp)
+                shape = RoundedCornerShape(50)
             ) {
                 Text(
                     text = property.listingType.name,
                     color = MaterialTheme.nsantiagoColors.tagRentaText,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(4.dp))
 
-        // Fila 2: Título
+        // Título
         Text(
-            text = property.title.uppercase(),
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
+            text = property.title,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -275,15 +232,15 @@ private fun PropertyInfoContent(
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        // Fila 3: PIN DE LOCALIZACIÓN
+        // Ubicación
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth()
         ) {
             Icon(
-                painter = painterResource(id = R.drawable.ic_pin_localizacion),
+                imageVector = Icons.Outlined.LocationOn,
                 contentDescription = null,
-                tint = Color.Unspecified,
+                tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(4.dp))
@@ -298,10 +255,10 @@ private fun PropertyInfoContent(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // Fila 4: Características dinámicas
+        // Características
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             val (typeText, typeIcon) = when (property.type) {

@@ -443,7 +443,7 @@ private fun TypeFilterChip(
         OutlinedButton(
             onClick = { expanded = true },
             modifier = Modifier.height(36.dp),
-            shape = RoundedCornerShape(8.dp),
+            shape = RoundedCornerShape(28.dp),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
             colors = ButtonDefaults.outlinedButtonColors(
                 containerColor = MaterialTheme.nsantiagoColors.filterChipBg,

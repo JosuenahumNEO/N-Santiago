@@ -95,7 +95,7 @@ fun CreateListingPreviewScreen(
                 Button(
                     onClick = { viewModel.submit() },
                     enabled = !state.submitting && !state.submitted,
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(28.dp),
                     modifier = Modifier.fillMaxWidth().height(48.dp)
                 ) {
                     Text(
@@ -109,7 +109,7 @@ fun CreateListingPreviewScreen(
                 OutlinedButton(
                     onClick = onEdit,
                     enabled = !state.submitting && !state.submitted,
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(28.dp),
                     modifier = Modifier.fillMaxWidth().height(48.dp)
                 ) { Text(stringResource(R.string.create_listing_back_to_edit)) }
             }

@@ -174,7 +174,7 @@ fun ForgotPasswordScreen(
                     Button(
                         onClick = { viewModel.resetPassword() },
                         enabled = uiState.isEmailValid && !uiState.isLoading,
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(28.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = cs.primary,
                             disabledContainerColor = cs.primary.copy(alpha = 0.5f),

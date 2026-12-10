@@ -396,7 +396,7 @@ private fun DetailContent(
                         containerColor = MaterialTheme.nsantiagoColors.whatsappBtnBg,
                         contentColor = MaterialTheme.nsantiagoColors.whatsappBtnText
                     ),
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(28.dp),
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(imageVector = Icons.Default.Phone, contentDescription = null, tint = MaterialTheme.nsantiagoColors.whatsappBtnText)
@@ -416,7 +416,7 @@ private fun DetailContent(
                         containerColor = MaterialTheme.nsantiagoColors.correoBtnBg,
                         contentColor = MaterialTheme.nsantiagoColors.correoBtnText
                     ),
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(28.dp),
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(imageVector = Icons.Default.Email, contentDescription = null, tint = MaterialTheme.nsantiagoColors.correoBtnText)
