@@ -39,5 +39,9 @@ data class Property(
     val elevador: Boolean = false,
     val amueblado: Boolean = false,
     val usoSuelo: String? = null,
-    val superficieSqM: Double? = null
+    val superficieSqM: Double? = null,
+    val description: String = "",
+    val rules: String = "",
+    val sellerPhone: String = "",
+    val sellerEmail: String = ""
 )

@@ -54,13 +54,13 @@ import kotlinx.coroutines.delay
 
 import androidx.compose.ui.res.stringResource
 
-private val PrimaryNavy = Color(0xFF0B2C4D)
+private val PrimaryNavy = Color(0xFF0B464D)
 private val ErrorRed = Color(0xFFE53935)
 private val GrayInputBg = Color(0xFFF2F3F5)
 private val GrayBorderDefault = Color(0xFFCCCCCC)
 private val GrayDivider = Color(0xFFE0E0E0)
 private val GraySubtext = Color(0xFF757575)
-private val ResendLinkColor = Color(0xFF1E88E5)
+private val ResendLinkColor = Color(0xFF1ED1E5)
 private val SuccessBg = Color(0xFFEFF7EB)
 private val SuccessGreenCircle = Color(0xFF52C41A)
 

@@ -163,26 +163,23 @@ private fun RowScope.PublishItem(onClick: () -> Unit) {
     ) {
         Box(
             modifier = Modifier
-                .offset(y = (-12).dp)
-                .shadow(6.dp, CircleShape)
-                .size(52.dp)
+                .size(width = 56.dp, height = 32.dp)
                 .background(cs.primary, CircleShape)
-                .border(4.dp, cs.surface, CircleShape),
+                
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = Icons.Default.Add,
                 contentDescription = "Publicar",
                 tint = Color.White,
-                modifier = Modifier.size(28.dp)
+                modifier = Modifier.size(22.dp)
             )
         }
         Text(
             text = "Publicar",
             fontSize = 10.sp,
             color = cs.primary,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.offset(y = (-10).dp)
+            fontWeight = FontWeight.SemiBold
         )
     }
 }

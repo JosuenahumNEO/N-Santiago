@@ -205,16 +205,18 @@ fun ProfileContent(
 
 @Composable
 private fun ProfileHeader(uiState: ProfileUiState) {
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .statusBarsPadding()
+            .padding(16.dp)
+            .background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(28.dp))
             .padding(horizontal = 24.dp, vertical = 20.dp),
-        verticalAlignment = Alignment.CenterVertically
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
             modifier = Modifier
-                .size(60.dp)
+                .size(96.dp)
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center
@@ -235,22 +237,23 @@ private fun ProfileHeader(uiState: ProfileUiState) {
                 )
             }
         }
-        Spacer(Modifier.width(16.dp))
-        Column {
+        Spacer(Modifier.height(12.dp))
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 uiState.userName.ifBlank { stringResource(R.string.profile_default_name) },
-                fontSize = 16.sp,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(Modifier.height(4.dp))
             // El rol solo se muestra. No es clickable.
             Surface(
-                color = MaterialTheme.colorScheme.primaryContainer,
+                color = MaterialTheme.colorScheme.surface,
                 shape = RoundedCornerShape(10.dp)
             ) {
                 Text(
                     stringResource(uiState.role.labelRes),
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    color = MaterialTheme.colorScheme.onSurface,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -269,8 +272,7 @@ private fun SectionHeader(title: String) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .padding(horizontal = 16.dp, vertical = 10.dp)
+            .padding(start = 24.dp, top = 20.dp, bottom = 6.dp)
     )
 }
 
@@ -282,7 +284,7 @@ private fun ProfileRow(
     trailing: (@Composable () -> Unit)? = null,
     onClick: () -> Unit
 ) {
-    Column(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)) {
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 3.dp).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -295,9 +297,6 @@ private fun ProfileRow(
             Spacer(Modifier.width(14.dp))
             Text(label, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
             trailing?.invoke()
-        }
-        if (showDivider) {
-            HorizontalDivider(modifier = Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.outline)
         }
     }
 }

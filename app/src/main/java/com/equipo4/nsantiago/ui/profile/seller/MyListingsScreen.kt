@@ -34,10 +34,10 @@ import coil.compose.AsyncImage
 // Si tu componente de tarjeta en 'home' tiene otro nombre, cambia este import:
 // import com.equipo4.nsantiago.ui.home.NOMBRE_DE_TU_TARJETA
 
-private val TextDark = Color(0xFF1F2937)
+private val TextDark = Color(0xFF1F3537)
 private val SubtitleGray = Color(0xFF6B7280)
-private val AvatarBg = Color(0xFFE0F2FE)
-private val PrimaryButtonBg = Color(0xFFEE6A2B)
+private val AvatarBg = Color(0xFFE2F9FC)
+private val PrimaryButtonBg = Color(0xFF0F7D8A)
 
 @Composable
 fun MyListingsScreen(
@@ -155,7 +155,7 @@ private fun HeaderSection(
                 Icon(
                     imageVector = Icons.Outlined.Person,
                     contentDescription = null,
-                    tint = Color(0xFF0284C7),
+                    tint = Color(0xFF14A5B5),
                     modifier = Modifier.size(50.dp)
                 )
             }
@@ -317,7 +317,7 @@ private fun ListingCard(
                     Text(
                         text = "$${item.property.price.toInt()} /mensual",
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF6C8DAE)
+                        color = Color(0xFF6CA7AE)
                     )
                     Spacer(Modifier.height(6.dp))
                     StatusChip(item.status)
@@ -331,7 +331,7 @@ private fun ListingCard(
                 }
                 Button(
                     onClick = { showDeleteDialog = true },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF111827)),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF112527)),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text("Borrar")

@@ -748,7 +748,6 @@
     <string name="login_error_429">Demasiados intentos. Espera unos minutos</string>
     <string name="error_unexpected_retry">Ocurrió un error inesperado. Inténtalo de nuevo.</string>
     <string name="signup_error_email_taken">El correo ya está registrado o no es válido.</string>
-    <string name="signup_error_invalid_data">No se pudo crear la cuenta. Revisa los datos e inténtalo de nuevo.</string>
     <string name="signup_error_network">No se pudo conectar con el servidor. Revisa tu conexión a internet.</string>
     <string name="signup_error_otp_expired">El código es incorrecto o ha expirado.</string>
     <string name="error_server_connection">Error al conectar con el servidor.</string>
@@ -759,7 +758,6 @@
     <string name="signup_email_err_ext">Debe incluir una extensión válida (ej: .com, .mx, .edu.mx)</string>
     <string name="signup_email_err_format">Formato de correo electrónico inválido</string>
     <string name="signup_pw_err_length">La contraseña debe tener al menos 8 caracteres</string>
-    <string name="signup_pw_err_max_length">La contraseña no puede tener más de 72 caracteres</string>
     <string name="signup_pw_err_lower">Debe incluir al menos una letra minúscula</string>
     <string name="signup_pw_err_upper">Debe incluir al menos una letra mayúscula</string>
     <string name="signup_pw_err_digit">Debe incluir al menos un número</string>

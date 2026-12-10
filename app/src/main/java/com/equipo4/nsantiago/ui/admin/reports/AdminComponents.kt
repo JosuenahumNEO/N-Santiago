@@ -31,14 +31,14 @@ fun ReportTypeTag(type: ReportType) {
 
     val (bg, textColor, icon) = when (type) {
         ReportType.PUBLICACION -> if (isDark) {
-            Triple(Color(0xFF382314), Color(0xFFFB923C), Icons.Outlined.Home)
+            Triple(Color(0xFF143438), Color(0xFF4CDBEB), Icons.Outlined.Home)
         } else {
-            Triple(Color(0xFFFFF7ED), Color(0xFFC2410C), Icons.Outlined.Home)
+            Triple(Color(0xFFEFFCFD), Color(0xFF0F7D8A), Icons.Outlined.Home)
         }
         ReportType.USUARIO -> if (isDark) {
-            Triple(Color(0xFF122840), Color(0xFF60A5FA), Icons.Outlined.Person)
+            Triple(Color(0xFF123B40), Color(0xFF6BE1EF), Icons.Outlined.Person)
         } else {
-            Triple(Color(0xFFEFF6FF), Color(0xFF1D4ED8), Icons.Outlined.Person)
+            Triple(Color(0xFFF1FCFD), Color(0xFF1DC5D8), Icons.Outlined.Person)
         }
     }
 

@@ -48,6 +48,17 @@ data class UsuarioMeDto(
 )
 
 // --- Modelos para Registro y Verificación ---
+/** Registro de Josué: correo confirmado con comprobante; el teléfono no se verifica por SMS. */
+data class JosueRegistroRequest(
+    val correo: String,
+    val contrasena: String,
+    val nombre: String,
+    val primerApellido: String,
+    val segundoApellido: String? = null,
+    val telefono: String,
+    val comprobanteCorreo: String
+)
+
 data class RequestCodigoCorreo(
     val correo: String
 )
@@ -91,6 +102,10 @@ interface AuthApi {
     // 1. Solicitar código de 6 dígitos al correo (Brevo)
     @POST("api/v1/auth/solicitar-codigo-correo")
     suspend fun solicitarCodigoCorreo(@Body request: RequestCodigoCorreo): Response<Unit>
+
+    // Registro con verificación de correo (API de Josué, sin SMS)
+    @POST("api/v1/josue/registro")
+    suspend fun registroJosue(@Body request: JosueRegistroRequest): Response<LoginResponse>
 
     // 2. Verificar código de correo y obtener comprobanteCorreo
     @POST("api/v1/auth/verificar-codigo-correo")

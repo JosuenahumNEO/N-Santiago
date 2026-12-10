@@ -10,6 +10,7 @@ enum class LandUse { HABITACIONAL, AGRICOLA }
 
 const val MAX_TITLE = 80
 const val MAX_DESCRIPTION = 1000
+const val MIN_DESCRIPTION = 30
 const val MAX_RULES = 300
 
 data class CreateListingState(
@@ -95,7 +96,7 @@ data class CreateListingState(
         get() = photos.isNotEmpty() && hasLocation && locationColonia != null
 
     /** Título y descripción son obligatorios; las reglas son opcionales. */
-    val isStep3Valid get() = title.isNotBlank() && description.isNotBlank()
+    val isStep3Valid get() = title.isNotBlank() && description.trim().length >= MIN_DESCRIPTION
 
     /** Dirección completa para mostrar; calle, número, colonia y C.P. se guardan además por separado. */
     val fullAddress: String
@@ -135,7 +136,7 @@ data class CreateListingState(
         "bedrooms", "bathrooms", "parking", "floor", "levels" -> numberOf(key) == null
         "landUse" -> landUse == null
         "title" -> title.isBlank()
-        "description" -> description.isBlank()
+        "description" -> description.trim().length < MIN_DESCRIPTION
         else -> false
     }
 

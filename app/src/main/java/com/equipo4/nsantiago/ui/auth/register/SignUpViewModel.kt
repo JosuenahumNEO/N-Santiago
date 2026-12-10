@@ -11,7 +11,7 @@ import com.equipo4.nsantiago.di.NetworkModule
 import com.equipo4.nsantiago.network.AuthApi
 import com.equipo4.nsantiago.network.RequestCodigoCorreo
 import com.equipo4.nsantiago.network.VerifyCodigoCorreoRequest
-import com.equipo4.nsantiago.network.RegistroFinalRequest
+import com.equipo4.nsantiago.network.JosueRegistroRequest
 import com.equipo4.nsantiago.util.AppStrings
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -37,16 +37,28 @@ class SignUpViewModel(
 
     private var timerJob: Job? = null
 
+    fun onNombreChanged(value: String) {
+        _uiState.update { it.copy(nombre = value) }
+    }
+
+    fun onPrimerApellidoChanged(value: String) {
+        _uiState.update { it.copy(primerApellido = value) }
+    }
+
+    fun onTelefonoChanged(value: String) {
+        _uiState.update { it.copy(telefono = value.filter { c -> c.isDigit() }.take(10)) }
+    }
+
     fun onEmailChanged(email: String) {
-        _uiState.update { it.copy(email = email, emailErrorMessage = null, formErrorMessage = null) }
+        _uiState.update { it.copy(email = email) }
     }
 
     fun onPasswordChanged(password: String) {
-        _uiState.update { it.copy(password = password, formErrorMessage = null) }
+        _uiState.update { it.copy(password = password) }
     }
 
     fun onConfirmPasswordChanged(confirmPassword: String) {
-        _uiState.update { it.copy(confirmPassword = confirmPassword, formErrorMessage = null) }
+        _uiState.update { it.copy(confirmPassword = confirmPassword) }
     }
 
     fun onTermsAcceptedChanged(isAccepted: Boolean) {
@@ -62,64 +74,36 @@ class SignUpViewModel(
         if (!state.isFormValid) return
 
         viewModelScope.launch {
-            _uiState.update {
-                it.copy(isLoading = true, emailErrorMessage = null, formErrorMessage = null)
-            }
+            _uiState.update { it.copy(isLoading = true, emailErrorMessage = null) }
             try {
-                val cleanEmail = state.email.trim()
-                val localName = cleanEmail.substringBefore("@").replaceFirstChar { it.uppercase() }
-                val response = authApi.registrarUsuario(
-                    RegistroFinalRequest(
-                        correo = cleanEmail,
-                        contrasena = state.password,
-                        nombre = localName,
-                        primerApellido = "",
-                        segundoApellido = null,
-                        telefono = "",
-                        comprobanteCorreo = "",
-                        tokenFirebase = ""
-                    )
-                )
-                val body = response.body()
-                if (response.isSuccessful && body != null) {
-                    sessionManager.saveSession(
-                        token = body.token,
-                        userId = body.usuario.id,
-                        nombre = body.usuario.nombre,
-                        rol = body.usuario.rol,
-                        correo = body.usuario.correo
-                    )
-                    RegistroTemporal.limpiar()
-                    _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            step = SignUpStep.SUCCESS
-                        )
-                    }
+                val correo = state.email.trim().lowercase()
+                // Se guardan los datos en memoria; la cuenta se crea al confirmar el código del correo
+                RegistroTemporal.correo = correo
+                RegistroTemporal.contrasena = state.password
+                RegistroTemporal.nombre = state.nombre.trim()
+                RegistroTemporal.primerApellido = state.primerApellido.trim()
+                RegistroTemporal.telefono = "+52" + state.telefono.filter { it.isDigit() }
+
+                val response = authApi.solicitarCodigoCorreo(RequestCodigoCorreo(correo = correo))
+                if (response.isSuccessful) {
+                    _uiState.update { it.copy(isLoading = false, step = SignUpStep.OTP_VERIFICATION) }
+                    startResendTimer()
                 } else {
                     val rawError = response.errorBody()?.string()
-                    val message = parseError(
-                        rawError,
-                        AppStrings.get(R.string.signup_error_invalid_data)
-                    )
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            emailErrorMessage = message.takeIf { response.code() == 409 },
-                            formErrorMessage = message.takeIf { response.code() != 409 }
+                            emailErrorMessage = parseError(rawError, AppStrings.get(R.string.error_unexpected))
                         )
                     }
                 }
             } catch (e: IOException) {
                 _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        formErrorMessage = AppStrings.get(R.string.signup_error_network)
-                    )
+                    it.copy(isLoading = false, emailErrorMessage = AppStrings.get(R.string.signup_error_network))
                 }
             } catch (e: Exception) {
                 _uiState.update {
-                    it.copy(isLoading = false, formErrorMessage = AppStrings.get(R.string.error_unexpected))
+                    it.copy(isLoading = false, emailErrorMessage = AppStrings.get(R.string.error_unexpected))
                 }
             }
         }
@@ -147,14 +131,41 @@ class SignUpViewModel(
                 )
 
                 if (response.isSuccessful && response.body() != null) {
-                    // Guardar comprobante JWT emitido por la API
-                    RegistroTemporal.comprobanteCorreo = response.body()!!.comprobanteCorreo
+                    val comprobante = response.body()!!.comprobanteCorreo
+                    RegistroTemporal.comprobanteCorreo = comprobante
 
-                    _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            step = SignUpStep.SUCCESS
+                    // Con el correo confirmado se crea la cuenta (sin SMS)
+                    val registro = authApi.registroJosue(
+                        JosueRegistroRequest(
+                            correo = RegistroTemporal.correo.orEmpty(),
+                            contrasena = RegistroTemporal.contrasena.orEmpty(),
+                            nombre = RegistroTemporal.nombre.orEmpty(),
+                            primerApellido = RegistroTemporal.primerApellido.orEmpty(),
+                            segundoApellido = null,
+                            telefono = RegistroTemporal.telefono.orEmpty(),
+                            comprobanteCorreo = comprobante
                         )
+                    )
+                    val body = registro.body()
+                    if (registro.isSuccessful && body != null) {
+                        sessionManager.saveSession(
+                            token = body.token,
+                            userId = body.usuario.id,
+                            nombre = body.usuario.nombre,
+                            rol = body.usuario.rol,
+                            correo = body.usuario.correo
+                        )
+                        RegistroTemporal.limpiar()
+                        _uiState.update { it.copy(isLoading = false, step = SignUpStep.SUCCESS) }
+                    } else {
+                        val rawError = registro.errorBody()?.string()
+                        _uiState.update {
+                            it.copy(
+                                isLoading = false,
+                                isOtpError = true,
+                                otpErrorMessage = parseError(rawError, AppStrings.get(R.string.error_unexpected))
+                            )
+                        }
                     }
                 } else {
                     val rawError = response.errorBody()?.string()

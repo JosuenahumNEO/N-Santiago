@@ -102,7 +102,7 @@ class MyListingsViewModel(application: Application) : AndroidViewModel(applicati
             bedrooms = dormitorios,
             bathrooms = banos,
             garages = cochera,
-            imageUrls = fotos.map { "${NetworkModule.BASE_URL}api/v1/publicaciones/fotos/$it" },
+            imageUrls = fotos.map { "${NetworkModule.BASE_URL}api/v1/fotos/$it" },
             isSaved = guardada,
             latitude = latitud,
             longitude = longitud,

@@ -30,12 +30,16 @@ class PublicacionRepositoryApi(context: Context) : PropiedadRepository {
     }
 
     suspend fun refresh() {
+      try {
         val response = api.listar()
         if (response.isSuccessful) {
             properties.value = response.body().orEmpty()
                 .filter { it.activa && it.estado?.uppercase() == "PUBLICADA" }
                 .map { it.toProperty() }
         }
+      } catch (e: Exception) {
+        android.util.Log.e("Publicaciones", "No se pudo cargar", e)
+      }
     }
 
     override fun observeAll(): Flow<List<Property>> =
@@ -71,10 +75,14 @@ class PublicacionRepositoryApi(context: Context) : PropiedadRepository {
         }.joinToString(", ").ifBlank { "Manzanillo, Colima" }
 
         val photoUrls = fotos.map { photoId ->
-            "${NetworkModule.BASE_URL}api/v1/publicaciones/fotos/$photoId"
+            "${NetworkModule.BASE_URL}api/v1/fotos/$photoId"
         }
 
         return Property(
+            description = descripcion.orEmpty(),
+            rules = reglas.orEmpty(),
+            sellerPhone = vendedor?.telefono.orEmpty(),
+            sellerEmail = vendedor?.correo.orEmpty(),
             id = id.toString(),
             title = titulo,
             price = precio,

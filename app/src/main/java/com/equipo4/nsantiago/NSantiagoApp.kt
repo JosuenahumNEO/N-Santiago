@@ -164,6 +164,8 @@ fun NSantiagoApp() {
             ProfileScreen(
                 onMyListingsClick = { navController.navigate(AppRoutes.MY_LISTINGS) },
                 onEditProfileClick = { navController.navigate(AppRoutes.EDIT_PROFILE) },
+                onTermsClick = { navController.navigate("terms") },
+                onPrivacyClick = { navController.navigate("privacy") },
                 onLogoutClick = {
                     sessionManager.clearSession()
                     navController.navigate(AppRoutes.VISITOR) {
@@ -181,6 +183,13 @@ fun NSantiagoApp() {
                     if (index == TAB_PUBLISH) navController.navigate(AppRoutes.CREATE_LISTING_GRAPH)
                 }
             )
+        }
+
+        composable("terms") {
+            com.equipo4.nsantiago.ui.legal.TerminosCondicionesScreen(onBackClick = { navController.popBackStack() })
+        }
+        composable("privacy") {
+            com.equipo4.nsantiago.ui.legal.PoliticaPrivacidadScreen(onBackClick = { navController.popBackStack() })
         }
 
         composable(AppRoutes.EDIT_PROFILE) {
@@ -276,7 +285,7 @@ fun NSantiagoApp() {
 
 @Composable
 private fun VisitorScreen(onIngresar: () -> Unit) {
-    val primary = 0xFFEE6A2B
+    val primary = 0xFF0F7D8A
 
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {

@@ -68,7 +68,7 @@ fun EditProfileBottomSheet(
                 modifier = Modifier
                     .size(96.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFE0F2FE)),
+                    .background(Color(0xFFE2F9FC)),
                 contentAlignment = Alignment.Center
             ) {
                 if (photoUri != null) {
@@ -82,7 +82,7 @@ fun EditProfileBottomSheet(
                     Icon(
                         imageVector = Icons.Outlined.Person,
                         contentDescription = null,
-                        tint = Color(0xFF0284C7),
+                        tint = Color(0xFF14A5B5),
                         modifier = Modifier.size(54.dp)
                     )
                 }

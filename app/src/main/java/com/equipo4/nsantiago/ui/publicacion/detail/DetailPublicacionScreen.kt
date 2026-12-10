@@ -182,63 +182,6 @@ private fun DetailContent(
             }
         }
 
-        // --- CONTROL SEGMENTADO ---
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-                .background(MaterialTheme.colorScheme.surface)
-        ) {
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .clickable { selectedTab = 0 },
-                contentAlignment = Alignment.Center
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(
-                        imageVector = Icons.Outlined.PhotoCamera,
-                        contentDescription = stringResource(R.string.detail_photos_cd),
-                        tint = if (selectedTab == 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    if (selectedTab == 0) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(2.dp)
-                                .background(MaterialTheme.colorScheme.primary)
-                        )
-                    }
-                }
-            }
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .clickable { selectedTab = 1 },
-                contentAlignment = Alignment.Center
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(
-                        imageVector = Icons.Outlined.LocationOn,
-                        contentDescription = stringResource(R.string.search_filters_location),
-                        tint = if (selectedTab == 1) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    if (selectedTab == 1) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(2.dp)
-                                .background(MaterialTheme.colorScheme.primary)
-                        )
-                    }
-                }
-            }
-        }
-
         Spacer(modifier = Modifier.height(16.dp))
 
         // --- PRECIO Y TIPO DE PROPIEDAD ---
@@ -270,21 +213,6 @@ private fun DetailContent(
                     fontSize = 13.sp
                 )
             }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Mini Mapa
-            FakeMapPreview(
-                propertyType = when (pub.tipoPropiedad.lowercase()) {
-                    "casa" -> PropertyType.CASA
-                    "terreno" -> PropertyType.TERRENO
-                    else -> PropertyType.DEPARTAMENTO
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(160.dp)
-                    .clip(RoundedCornerShape(8.dp))
-            )
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -385,12 +313,12 @@ private fun DetailContent(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Button(
+                if (pub.telefonoVendedor.isNotBlank()) Button(
                     onClick = {
                         val intent = Intent(Intent.ACTION_VIEW).apply {
                             data = Uri.parse("https://api.whatsapp.com/send?phone=${pub.telefonoVendedor}&text=${Uri.encode(AppStrings.get(R.string.detail_whatsapp_message))}")
                         }
-                        context.startActivity(intent)
+                        runCatching { context.startActivity(intent) }
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.nsantiagoColors.whatsappBtnBg,
@@ -404,13 +332,13 @@ private fun DetailContent(
                     Text(text = "WhatsApp", color = MaterialTheme.nsantiagoColors.whatsappBtnText, fontWeight = FontWeight.Bold)
                 }
 
-                Button(
+                if (pub.emailVendedor.isNotBlank()) Button(
                     onClick = {
                         val intent = Intent(Intent.ACTION_SENDTO).apply {
                             data = Uri.parse("mailto:${pub.emailVendedor}")
                             putExtra(Intent.EXTRA_SUBJECT, AppStrings.get(R.string.detail_email_subject, pub.titulo))
                         }
-                        context.startActivity(intent)
+                        runCatching { context.startActivity(intent) }
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.nsantiagoColors.correoBtnBg,

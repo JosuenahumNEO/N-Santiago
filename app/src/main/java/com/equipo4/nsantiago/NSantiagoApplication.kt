@@ -11,6 +11,7 @@ class NSantiagoApplication : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
         AppStrings.init(this)
+        com.equipo4.nsantiago.data.repository.Repositories.appContext = this
     }
 
     override fun newImageLoader(): ImageLoader =

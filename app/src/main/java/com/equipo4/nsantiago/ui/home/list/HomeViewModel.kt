@@ -66,6 +66,12 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun refresh() {
+        viewModelScope.launch {
+            (repository as? com.equipo4.nsantiago.data.repository.PublicacionRepositoryApi)?.refresh()
+        }
+    }
+
     fun setSortOption(option: SortOption) {
         _uiState.update { it.copy(sortOption = option) }
         updateFilteredProperties()

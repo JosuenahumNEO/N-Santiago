@@ -4,6 +4,8 @@ import com.equipo4.nsantiago.domain.repository.PropiedadRepository
 import com.equipo4.nsantiago.domain.repository.UserRepository
 
 object Repositories {
-    val propiedades: PropiedadRepository by lazy { PropiedadRepositoryFake() }
+    lateinit var appContext: android.content.Context
+
+    val propiedades: PropiedadRepository by lazy { PublicacionRepositoryApi(appContext) }
     val users: UserRepository by lazy { UserRepositoryFake() }
 }

@@ -59,7 +59,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.equipo4.nsantiago.R
 import com.equipo4.nsantiago.domain.model.Country
 
-private val PrimaryNavy = Color(0xFF0B2C4D)
+private val PrimaryNavy = Color(0xFF0B464D)
 private val DisabledButtonBg = Color(0xFFB0BEC5)
 private val GrayInputBorder = Color(0xFFE0E0E0)
 private val ErrorRed = Color(0xFFE53935)

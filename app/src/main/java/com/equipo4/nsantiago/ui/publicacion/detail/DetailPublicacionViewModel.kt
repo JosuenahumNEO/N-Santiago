@@ -3,7 +3,7 @@ package com.equipo4.nsantiago.ui.publicacion.detail
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.equipo4.nsantiago.data.repository.Repositories
+import com.equipo4.nsantiago.data.repository.PublicacionRepositoryApi
 import com.equipo4.nsantiago.domain.model.ListingType
 import com.equipo4.nsantiago.domain.model.Property
 import com.equipo4.nsantiago.domain.model.PropertyType
@@ -18,7 +18,7 @@ import com.equipo4.nsantiago.R
 
 class DetailPublicacionViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val repository: PropiedadRepository = Repositories.propiedades
+    private val repository: PropiedadRepository = com.equipo4.nsantiago.data.repository.Repositories.propiedades
 
     private val _uiState = MutableStateFlow<DetailPublicacionUiState>(DetailPublicacionUiState.Loading)
     val uiState: StateFlow<DetailPublicacionUiState> = _uiState.asStateFlow()
@@ -62,9 +62,7 @@ private fun Property.toDetail(): PublicacionDetail {
     return PublicacionDetail(
         id = id,
         titulo = title,
-        descripcion = "Exclusivo inmueble de ${areaSqM}m² ubicado en una de las mejores zonas de Manzanillo. " +
-                "Cuenta con una distribución ideal para disfrutar del confort y recibir invitados. " +
-                "Cerca de comercios, escuelas y servicios. Agenda una visita y conócelo.",
+        descripcion = description.ifBlank { "Sin descripción" },
         precio = price,
         esRenta = listingType == ListingType.RENTA,
         tipoPropiedad = tipoLabel,
@@ -75,11 +73,18 @@ private fun Property.toDetail(): PublicacionDetail {
         recamaras = bedrooms ?: 0,
         banos = bathrooms ?: 0,
         cocheras = garages ?: 0,
-        caracteristicasColumna1 = listOf("Alberca", "Terraza"),
-        caracteristicasColumna2 = listOf("Estancia mínima en días: 1", "No se permiten mascotas"),
+        caracteristicasColumna1 = listOf(
+            if (amueblado) "Amueblado" else "Sin amueblar",
+            if (mascotasPermitidas) "Se permiten mascotas" else "No se permiten mascotas"
+        ),
+        caracteristicasColumna2 = listOfNotNull(
+            "Elevador".takeIf { elevador },
+            "Patio o jardín".takeIf { jardinPatio },
+            rules.takeIf { it.isNotBlank() }?.let { "Reglas: $it" }
+        ),
         esPropietario = false,
         estaGuardado = isSaved,
-        telefonoVendedor = "523121234567",
-        emailVendedor = "vendedor@ejemplo.com"
+        telefonoVendedor = sellerPhone.filter { it.isDigit() }.let { if (it.length == 10) "52$it" else it },
+        emailVendedor = sellerEmail
     )
 }

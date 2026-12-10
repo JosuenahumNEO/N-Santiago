@@ -44,21 +44,21 @@ internal object SubscriptionColors {
     val surface: Color
         @Composable get() = themed(Color.White, NSantiagoSurfaceDark)
     val textPrimary: Color
-        @Composable get() = themed(Color(0xFF1F2937), NSantiagoOnSurfaceDark)
+        @Composable get() = themed(Color(0xFF1F3537), NSantiagoOnSurfaceDark)
     val textLabel: Color
-        @Composable get() = themed(Color(0xFF374151), Color(0xFFE2E8F0))
+        @Composable get() = themed(Color(0xFF374E51), Color(0xFFE2EFF0))
     val textBody: Color
-        @Composable get() = themed(Color(0xFF4B5563), Color(0xFFCBD5E1))
+        @Composable get() = themed(Color(0xFF4B5563), Color(0xFFCBDFE1))
     val textMuted: Color
         @Composable get() = themed(Color(0xFF6B7280), NSantiagoOnSurfaceVariantDark)
     val border: Color
         @Composable get() = themed(Color(0xFFE5E7EB), NSantiagoOutlineDark)
     val inputBorder: Color
-        @Composable get() = themed(Color(0xFFD1D5DB), Color(0xFF475569))
+        @Composable get() = themed(Color(0xFFD1D5DB), Color(0xFF476669))
     val inputBg: Color
-        @Composable get() = themed(Color.White, Color(0xFF1E2630))
+        @Composable get() = themed(Color.White, Color(0xFF1E2E30))
     val brand: Color
-        @Composable get() = themed(Color(0xFF0B2C4D), NSantiagoPrimaryDark)
+        @Composable get() = themed(Color(0xFF0B464D), NSantiagoPrimaryDark)
     val successBannerBg: Color
         @Composable get() = themed(Color(0xFFDCFCE7), Color(0xFF12301F))
     val successIcon: Color
@@ -165,7 +165,7 @@ private fun PlanCard(
             colors = CardDefaults.cardColors(containerColor = SubscriptionColors.surface),
             border = BorderStroke(
                 width = if (isPro) 5.dp else 1.dp,
-                color = if (isPro) Color(0xFF008EFF) else SubscriptionColors.border
+                color = if (isPro) Color(0xFF19D1E6) else SubscriptionColors.border
             ),
             elevation = CardDefaults.cardElevation(0.dp)
         ) {
@@ -271,7 +271,7 @@ private fun PlanCard(
         // Etiqueta "Más popular"
         if (isPro) {
             Surface(
-                color = Color(0xFF008EFF),
+                color = Color(0xFF19D1E6),
                 shape = RoundedCornerShape(topStart = 14.dp, topEnd = 12.dp, bottomEnd = 10.dp),
                 modifier = Modifier
                     .padding(start = 0.dp)

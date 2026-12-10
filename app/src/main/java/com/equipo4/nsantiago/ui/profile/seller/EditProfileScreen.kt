@@ -137,7 +137,7 @@ fun EditProfileScreen(
                         modifier = Modifier
                             .fillMaxSize()
                             .clip(CircleShape)
-                            .background(Color(0xFFE0F2FE)),
+                            .background(Color(0xFFE2F9FC)),
                         contentAlignment = Alignment.Center
                     ) {
                         if (uiState.photoUri != null) {
@@ -151,7 +151,7 @@ fun EditProfileScreen(
                             Icon(
                                 imageVector = Icons.Outlined.Person,
                                 contentDescription = null,
-                                tint = Color(0xFF0284C7),
+                                tint = Color(0xFF14A5B5),
                                 modifier = Modifier.size(56.dp)
                             )
                         }

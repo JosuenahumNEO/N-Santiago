@@ -98,6 +98,9 @@ fun SignUpScreen(
     when (uiState.step) {
         SignUpStep.FORM -> SignUpFormContent(
             uiState = uiState,
+            onNombreChange = viewModel::onNombreChanged,
+            onApellidoChange = viewModel::onPrimerApellidoChanged,
+            onTelefonoChange = viewModel::onTelefonoChanged,
             onEmailChange = viewModel::onEmailChanged,
             onPasswordChange = viewModel::onPasswordChanged,
             onConfirmPasswordChange = viewModel::onConfirmPasswordChanged,
@@ -126,6 +129,9 @@ fun SignUpScreen(
 @Composable
 private fun SignUpFormContent(
     uiState: SignUpUiState,
+    onNombreChange: (String) -> Unit,
+    onApellidoChange: (String) -> Unit,
+    onTelefonoChange: (String) -> Unit,
     onEmailChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
     onConfirmPasswordChange: (String) -> Unit,
@@ -168,6 +174,31 @@ private fun SignUpFormContent(
             Spacer(modifier = Modifier.height(16.dp))
             HorizontalDivider(color = cs.outlineVariant, thickness = 1.dp)
             Spacer(modifier = Modifier.height(24.dp))
+
+            // Datos personales
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text("Nombre:", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = cs.onSurface)
+                Spacer(modifier = Modifier.height(6.dp))
+                CustomOutlinedInput(value = uiState.nombre, onValueChange = onNombreChange, placeholder = "Tu nombre")
+            }
+            Spacer(modifier = Modifier.height(14.dp))
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text("Primer apellido:", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = cs.onSurface)
+                Spacer(modifier = Modifier.height(6.dp))
+                CustomOutlinedInput(value = uiState.primerApellido, onValueChange = onApellidoChange, placeholder = "Tu apellido")
+            }
+            Spacer(modifier = Modifier.height(14.dp))
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text("Teléfono (10 dígitos):", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = cs.onSurface)
+                Spacer(modifier = Modifier.height(6.dp))
+                CustomOutlinedInput(
+                    value = uiState.telefono,
+                    onValueChange = onTelefonoChange,
+                    placeholder = "3141234567",
+                    keyboardType = KeyboardType.Phone
+                )
+            }
+            Spacer(modifier = Modifier.height(14.dp))
 
             // Campo Correo
             Column(modifier = Modifier.fillMaxWidth()) {
@@ -301,17 +332,6 @@ private fun SignUpFormContent(
                     text = stringResource(R.string.signup_terms_error),
                     color = cs.error,
                     fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-
-            uiState.formErrorMessage?.let { message ->
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = message,
-                    color = cs.error,
-                    fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.fillMaxWidth()
                 )

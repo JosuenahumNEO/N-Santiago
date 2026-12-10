@@ -57,7 +57,7 @@ fun FakeMapPreview(propertyType: PropertyType, modifier: Modifier = Modifier) {
             val s = maxOf(size.width / (PW * density), size.height / (PH * density))
             val dx = (size.width - PW * density * s) / 2f
             val dy = (size.height - PH * density * s) / 2f
-            drawRect(if (isDark) Color(0xFF1B222A) else Color(0xFFEDE9E1))
+            drawRect(if (isDark) Color(0xFF1B282A) else Color(0xFFE1ECED))
             withTransform({
                 translate(dx, dy)
                 scale(s * density, s * density, pivot = Offset.Zero)
@@ -75,12 +75,12 @@ fun FakeMapPreview(propertyType: PropertyType, modifier: Modifier = Modifier) {
 }
 
 private fun DrawScope.drawPreviewCity(tm: TextMeasurer, isDark: Boolean) {
-    val block = if (isDark) Color(0xFF242D38) else Color(0xFFE4DFD5)
+    val block = if (isDark) Color(0xFF243638) else Color(0xFFD5E3E4)
     val park = if (isDark) Color(0xFF1E382B) else Color(0xFFC8E6B0)
-    val water = if (isDark) Color(0xFF0F2233) else Color(0xFFA9D3F0)
-    val roadBorder = if (isDark) Color(0xFF1E2834) else Color(0xFFD5D0C6)
-    val roadFill = if (isDark) Color(0xFF2A3645) else Color.White
-    val labelColor = if (isDark) Color(0xFFCBD5E1) else Color(0xFF4B5563)
+    val water = if (isDark) Color(0xFF0F2F33) else Color(0xFFA9E9F0)
+    val roadBorder = if (isDark) Color(0xFF1E3234) else Color(0xFFC6D3D5)
+    val roadFill = if (isDark) Color(0xFF2A4245) else Color.White
+    val labelColor = if (isDark) Color(0xFFCBDFE1) else Color(0xFF4B5563)
 
     for (gx in 0 until 8) for (gy in 0 until 4) {
         drawRoundRect(block, Offset(gx * 50f + 7f, gy * 50f + 7f), Size(36f, 36f), CornerRadius(3f))
@@ -108,7 +108,7 @@ private fun DrawScope.drawPreviewCity(tm: TextMeasurer, isDark: Boolean) {
     road(7f, 0f, 150f, 400f, 150f)
 
     fun poi(x: Float, y: Float, color: Color, letter: String, label: String) {
-        drawCircle(if (isDark) Color(0xFF1E2630) else Color.White, 12f, Offset(x, y))
+        drawCircle(if (isDark) Color(0xFF1E2E30) else Color.White, 12f, Offset(x, y))
         drawCircle(color, 10f, Offset(x, y))
         val l = tm.measure(letter, TextStyle(fontSize = 5.sp, color = Color.White, fontWeight = FontWeight.Bold))
         drawText(l, topLeft = Offset(x - l.size.width / 2f, y - l.size.height / 2f))
@@ -116,8 +116,8 @@ private fun DrawScope.drawPreviewCity(tm: TextMeasurer, isDark: Boolean) {
         drawText(t, topLeft = Offset(x - t.size.width / 2f, y + 13f))
     }
     poi(75f, 28f, Color(0xFFD93025), "H", AppStrings.get(R.string.poi_hospital))
-    poi(335f, 78f, Color(0xFF1E88E5), "E", AppStrings.get(R.string.poi_school))
-    poi(285f, 168f, Color(0xFFF57C00), "R", AppStrings.get(R.string.poi_restaurant))
+    poi(335f, 78f, Color(0xFF1ED1E5), "E", AppStrings.get(R.string.poi_school))
+    poi(285f, 168f, Color(0xFF0F7D8A), "R", AppStrings.get(R.string.poi_restaurant))
     poi(115f, 168f, Color(0xFF7B1FA2), "T", AppStrings.get(R.string.poi_store))
     val pk = tm.measure(AppStrings.get(R.string.poi_park), TextStyle(fontSize = 4.5.sp, color = if (isDark) Color(0xFF81C784) else Color(0xFF5B8C3A), fontWeight = FontWeight.Medium))
     drawText(pk, topLeft = Offset(190f - pk.size.width / 2f, 160f))

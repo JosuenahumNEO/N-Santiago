@@ -14,6 +14,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
+import com.google.gson.Gson
+import com.equipo4.nsantiago.network.CuartoEnvio
+import okhttp3.RequestBody.Companion.toRequestBody
 import com.equipo4.nsantiago.data.local.SessionManager
 import com.equipo4.nsantiago.di.NetworkModule
 import com.equipo4.nsantiago.network.CrearPublicacionRequest
@@ -155,99 +158,58 @@ class CreateListingViewModel(application: Application) : AndroidViewModel(applic
 
     // ---------------- Envío ----------------
 
-    /** Crea la publicación en la API y sube sus fotos al endpoint asociado. */
+    /**
+     * Envía el anuncio a revisión.
+     * TODO: conectar con el endpoint de crear anuncio (subir fotos + datos) cuando esté disponible.
+     * Por ahora solo simula el envío para poder probar el flujo completo.
+     */
     fun submit() {
         if (_state.value.submitting || _state.value.submitted) return
         viewModelScope.launch {
             _state.update { it.copy(submitting = true, sendError = null) }
             try {
                 val s = _state.value
-                val request = CrearPublicacionRequest(
-                    titulo = s.title,
-                    descripcion = s.description,
-                    reglas = s.rules.takeIf { it.isNotBlank() },
-                    precio = s.price.toDoubleOrNull() ?: 0.0,
-                    modalidad = if (s.isRent) "Renta" else "Venta",
-                    tipo = s.propertyType?.name ?: "CASA",
-                    calle = s.street,
-                    numero = s.streetNumber,
-                    colonia = s.locationColonia ?: s.colonia.orEmpty(),
-                    codigoPostal = s.postalCode.takeIf { it.isNotBlank() },
-                    latitud = s.latitude,
-                    longitud = s.longitude,
-                    superficie = s.area.toIntOrNull(),
-                    usoSuelo = s.landUse?.name,
-                    dormitorios = s.bedrooms,
-                    banos = s.bathrooms,
-                    cochera = s.parking,
-                    piso = s.floor,
-                    niveles = s.levels,
-                    amueblado = s.furnished,
-                    mascotas = s.petsAllowed,
-                    elevador = s.elevator,
-                    patio = s.garden
+                val datosJson = Gson().toJson(
+                    CuartoEnvio(
+                        titulo = s.title,
+                        descripcion = s.description,
+                        reglas = s.rules.takeIf { it.isNotBlank() },
+                        precio = s.price.toLongOrNull() ?: 0L,
+                        modalidad = "Renta",
+                        calle = s.street,
+                        numero = s.streetNumber,
+                        colonia = s.locationColonia ?: s.colonia.orEmpty(),
+                        codigoPostal = s.postalCode.takeIf { it.isNotBlank() },
+                        latitud = s.latitude ?: 0.0,
+                        longitud = s.longitude ?: 0.0,
+                        mascotas = s.petsAllowed,
+                        elevador = s.elevator
+                    )
                 )
-                val response = api.crear(request)
+                val datosPart = MultipartBody.Part.createFormData(
+                    "datos", null, datosJson.toRequestBody("application/json".toMediaTypeOrNull())
+                )
+                val fotosParts = s.photos.mapIndexedNotNull { index, path ->
+                    val file = File(path)
+                    if (!file.exists()) null
+                    else MultipartBody.Part.createFormData(
+                        "fotos", "cuarto_$index.jpg",
+                        file.asRequestBody("image/jpeg".toMediaTypeOrNull())
+                    )
+                }
+                val response = api.crearCuarto(datosPart, fotosParts)
                 val created = response.body()
-                if (!response.isSuccessful) {
+                if (response.isSuccessful && created != null) {
+                    _state.update { it.copy(submitting = false, submitted = true) }
+                } else {
                     val raw = response.errorBody()?.string().orEmpty()
                     _state.update {
                         it.copy(submitting = false, sendError = "Error ${response.code()}: ${raw.take(300)}")
                     }
-                    return@launch
                 }
-                if (created == null) {
-                    _state.update {
-                        it.copy(
-                            submitting = false,
-                            sendError = "El servidor no devolvió los datos de la publicación creada."
-                        )
-                    }
-                    return@launch
-                }
-
-                _state.update { it.copy(submitted = true) }
-                for ((index, path) in s.photos.withIndex()) {
-                    val file = File(path)
-                    if (!file.exists()) {
-                        _state.update {
-                            it.copy(
-                                submitting = false,
-                                sendError = "La publicación se creó, pero no se encontró una de las fotos seleccionadas."
-                            )
-                        }
-                        return@launch
-                    }
-
-                    val part = MultipartBody.Part.createFormData(
-                        "foto",
-                        "publicacion_$index.jpg",
-                        file.asRequestBody("image/jpeg".toMediaTypeOrNull())
-                    )
-                    val photoResponse = api.subirFoto(created.id, part)
-                    if (!photoResponse.isSuccessful) {
-                        val raw = photoResponse.errorBody()?.string().orEmpty()
-                        _state.update {
-                            it.copy(
-                                submitting = false,
-                                sendError = "La publicación se creó, pero no se pudo subir la foto (${photoResponse.code()}): ${raw.take(200)}"
-                            )
-                        }
-                        return@launch
-                    }
-                }
-                _state.update { it.copy(submitting = false) }
             } catch (e: Exception) {
                 _state.update {
-                    val message = e.message ?: e.javaClass.simpleName
-                    it.copy(
-                        submitting = false,
-                        sendError = if (it.submitted) {
-                            "La publicación se creó, pero no se pudieron completar las fotos: $message"
-                        } else {
-                            "No se pudo crear la publicación: $message"
-                        }
-                    )
+                    it.copy(submitting = false, sendError = "No se pudo enviar: ${e.message ?: e.javaClass.simpleName}")
                 }
             }
         }

@@ -58,7 +58,7 @@ fun UserStatusBadge(status: UserAccountStatus, showBackground: Boolean = true) {
         UserAccountStatus.PENDIENTE_VERIFICACION -> if (isDark) {
             Pair(Color(0xFF3B2E10), Color(0xFFFBBF24))
         } else {
-            Pair(Color(0xFFFEF3C7), Color(0xFFD97706))
+            Pair(Color(0xFFFEF3C7), Color(0xFF0F7D8A))
         }
         UserAccountStatus.REGISTRADO -> Pair(
             MaterialTheme.colorScheme.surfaceVariant,

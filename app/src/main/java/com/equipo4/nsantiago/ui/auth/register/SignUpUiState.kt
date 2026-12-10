@@ -14,7 +14,9 @@ data class SignUpUiState(
     val step: SignUpStep = SignUpStep.FORM,
     val email: String = "",
     val emailErrorMessage: String? = null,
-    val formErrorMessage: String? = null,
+    val nombre: String = "",
+    val primerApellido: String = "",
+    val telefono: String = "",
     val password: String = "",
     val confirmPassword: String = "",
     val isTermsAccepted: Boolean = false,
@@ -86,14 +88,13 @@ data class SignUpUiState(
 
     // Validaciones de Contraseña
     private val hasMinLength: Boolean get() = password.length >= 8
-    private val hasMaxLength: Boolean get() = password.length <= 72
     private val hasLowercase: Boolean get() = password.any { it.isLowerCase() }
     private val hasUppercase: Boolean get() = password.any { it.isUpperCase() }
     private val hasDigit: Boolean get() = password.any { it.isDigit() }
     private val hasNoRepeatedDigits: Boolean get() = !Regex("([0-9])\\1").containsMatchIn(password)
 
     val isPasswordValid: Boolean
-        get() = hasMinLength && hasMaxLength && hasLowercase && hasUppercase && hasDigit && hasNoRepeatedDigits
+        get() = hasMinLength && password.length <= 72 && hasLowercase && hasUppercase && hasDigit && hasNoRepeatedDigits
 
     val showPasswordError: Boolean
         get() = password.isNotEmpty() && !isPasswordValid
@@ -102,7 +103,6 @@ data class SignUpUiState(
         get() {
             if (password.isEmpty()) return null
             if (!hasMinLength) return AppStrings.get(R.string.signup_pw_err_length)
-            if (!hasMaxLength) return AppStrings.get(R.string.signup_pw_err_max_length)
             if (!hasLowercase) return AppStrings.get(R.string.signup_pw_err_lower)
             if (!hasUppercase) return AppStrings.get(R.string.signup_pw_err_upper)
             if (!hasDigit) return AppStrings.get(R.string.signup_pw_err_digit)
@@ -112,7 +112,9 @@ data class SignUpUiState(
 
     val doPasswordsMatch: Boolean get() = password.isNotEmpty() && password == confirmPassword
     val areFieldsValid: Boolean get() = isEmailValid && isPasswordValid && doPasswordsMatch
-    val isFormValid: Boolean get() = areFieldsValid && isTermsAccepted
+    val isPersonalValid: Boolean
+        get() = nombre.isNotBlank() && primerApellido.isNotBlank() && telefono.filter { it.isDigit() }.length == 10
+    val isFormValid: Boolean get() = areFieldsValid && isPersonalValid && isTermsAccepted
     val isOtpComplete: Boolean get() = otpCode.all { it.isNotEmpty() }
 
     val showPasswordMismatchError: Boolean

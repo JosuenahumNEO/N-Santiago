@@ -37,7 +37,7 @@ import java.text.NumberFormat
 import java.util.Locale
 import coil.compose.AsyncImage
 
-private val CardNavy = Color(0xFF0F2540)
+private val CardNavy = Color(0xFF0F3B40)
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -67,7 +67,7 @@ fun PropertyCard(
                 onToggleSave = onToggleSave,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(180.dp)
+                    .height(210.dp)
             )
 
             PropertyInfoContent(property = property)
@@ -126,12 +126,24 @@ private fun PropertyImageCarousel(
             }
         }
 
+        Text(
+            text = "$" + formatCurrency(property.price) + " al mes",
+            color = MaterialTheme.colorScheme.onPrimary,
+            fontWeight = FontWeight.Bold,
+            fontSize = 16.sp,
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(12.dp)
+                .background(MaterialTheme.colorScheme.primary, CircleShape)
+                .padding(horizontal = 14.dp, vertical = 6.dp)
+        )
+
         // Puntos de la galería
         if (totalPages > 1) {
             Row(
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = 8.dp),
+                    .align(Alignment.TopCenter)
+                    .padding(top = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 val dots = minOf(totalPages, 5)
@@ -160,47 +172,6 @@ private fun PropertyInfoContent(
             .fillMaxWidth()
             .padding(14.dp)
     ) {
-        // Precio + etiqueta RENTA / VENTA
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            val formattedPrice = formatCurrency(property.price)
-
-            Row(verticalAlignment = Alignment.Bottom) {
-                Text(
-                    text = stringResource(R.string.property_price_format, formattedPrice),
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                if (property.listingType == ListingType.RENTA) {
-                    Text(
-                        text = stringResource(R.string.property_per_month),
-                        fontSize = 14.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(bottom = 2.dp)
-                    )
-                }
-            }
-
-            Surface(
-                color = MaterialTheme.nsantiagoColors.tagRentaBg,
-                shape = RoundedCornerShape(50)
-            ) {
-                Text(
-                    text = property.listingType.name,
-                    color = MaterialTheme.nsantiagoColors.tagRentaText,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(4.dp))
-
         // Título
         Text(
             text = property.title,

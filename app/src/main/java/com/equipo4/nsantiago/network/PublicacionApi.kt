@@ -78,11 +78,36 @@ data class CrearPublicacionRequest(
     val patio: Boolean
 )
 
+/** Respuesta de POST /api/v1/josue/publicaciones */
+data class PublicacionCreadaDto(
+    val id: Int,
+    val titulo: String,
+    val estado: String,
+    val fotos: List<Int> = emptyList()
+)
+
+/** Datos del cuarto que se mandan en el campo "datos" (JSON). */
+data class CuartoEnvio(
+    val titulo: String,
+    val descripcion: String,
+    val reglas: String?,
+    val precio: Long,
+    val modalidad: String,
+    val calle: String,
+    val numero: String,
+    val colonia: String,
+    val codigoPostal: String?,
+    val latitud: Double,
+    val longitud: Double,
+    val mascotas: Boolean,
+    val elevador: Boolean
+)
+
 interface PublicacionApi {
-    @GET("api/v1/publicaciones")
+    @GET("api/v1/josue/publicaciones")
     suspend fun listar(): Response<List<PublicacionDto>>
 
-    @GET("api/v1/publicaciones/mias")
+    @GET("api/v1/josue/publicaciones/mias")
     suspend fun misPublicaciones(): Response<List<PublicacionDto>>
 
     @GET("api/v1/publicaciones/{id}")
@@ -93,6 +118,14 @@ interface PublicacionApi {
 
     @DELETE("api/v1/publicaciones/{id}")
     suspend fun eliminar(@Path("id") id: Int): Response<Unit>
+
+    // Josué: cuartos en renta. "datos" = JSON del cuarto, "fotos" = archivos JPEG/PNG/WebP
+    @Multipart
+    @POST("api/v1/josue/publicaciones")
+    suspend fun crearCuarto(
+        @Part datos: MultipartBody.Part,
+        @Part fotos: List<MultipartBody.Part>
+    ): Response<PublicacionCreadaDto>
 
     @Multipart
     @POST("api/v1/publicaciones/{id}/fotos")
