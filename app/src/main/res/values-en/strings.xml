@@ -898,4 +898,7 @@
     <string name="dialog_delete_title">Delete your account?</string>
     <string name="dialog_delete_text">Your profile, listings, and all your data will be permanently deleted. This action cannot be undone.</string>
     <string name="dialog_delete_placeholder">Type DELETE to confirm</string>
+    <string name="listing_type_room">Room</string>
+    <string name="property_short_room">Room</string>
+    <string name="create_listing_sub_rent_room">Unfurnished room for rent</string>
 </resources>

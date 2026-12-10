@@ -8,7 +8,8 @@ enum class ListingType {
 enum class PropertyType {
     DEPARTAMENTO,
     CASA,
-    TERRENO
+    TERRENO,
+    CUARTO
 }
 
 data class Property(

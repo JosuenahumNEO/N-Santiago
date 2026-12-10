@@ -334,11 +334,21 @@ fun CreateListingStep2Screen(
                     }
                 }
 
-                state.hasLocation -> LocationMap(
-                    lat = state.latitude!!, lng = state.longitude!!, editing = editing,
-                    onPinSettled = { la, lo -> viewModel.onPinMoved(context, la, lo) },
-                    onTouching = { mapTouching = it }
-                )
+                state.hasLocation -> Column(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(cs.surfaceVariant).padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        listOfNotNull(state.street.takeIf { it.isNotBlank() }, state.locationColonia)
+                            .joinToString(", ")
+                            .ifBlank { "Ubicación detectada" },
+                        style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        "Manzanillo, Colima",
+                        style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant
+                    )
+                }
 
                 else -> Box(
                     Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(12.dp)).background(cs.surfaceVariant),

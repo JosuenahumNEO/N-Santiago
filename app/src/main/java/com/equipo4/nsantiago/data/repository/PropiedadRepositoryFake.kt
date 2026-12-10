@@ -218,7 +218,8 @@ class PropiedadRepositoryFake : PropiedadRepository {
         )
     )
 
-    override fun observeAll(): Flow<List<Property>> = properties
+    override fun observeAll(): Flow<List<Property>> =
+        properties.map { list -> list.filter { it.type != PropertyType.TERRENO } }
 
     override fun observeSaved(): Flow<List<Property>> =
         properties.map { list -> list.filter { it.isSaved } }

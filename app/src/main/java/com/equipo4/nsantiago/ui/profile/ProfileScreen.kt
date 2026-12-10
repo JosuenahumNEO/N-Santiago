@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -48,6 +49,7 @@ fun ProfileScreen(
     onMyListingsClick: () -> Unit = {},
     onAccountClick: () -> Unit = {},
     onAdminPanelClick: () -> Unit = {},
+    onEditProfileClick: () -> Unit = {},
     onTermsClick: () -> Unit = {},
     onPrivacyClick: () -> Unit = {},
     onLogoutClick: () -> Unit = {},
@@ -67,6 +69,7 @@ fun ProfileScreen(
         onMyListingsClick = onMyListingsClick,
         onAccountClick = onAccountClick,
         onAdminPanelClick = onAdminPanelClick,
+        onEditProfileClick = onEditProfileClick,
         onTermsClick = onTermsClick,
         onPrivacyClick = onPrivacyClick,
         onLogoutClick = onLogoutClick,
@@ -82,6 +85,7 @@ fun ProfileContent(
     onMyListingsClick: () -> Unit = {},
     onAccountClick: () -> Unit = {},
     onAdminPanelClick: () -> Unit = {},
+    onEditProfileClick: () -> Unit = {},
     onTermsClick: () -> Unit = {},
     onPrivacyClick: () -> Unit = {},
     onLogoutClick: () -> Unit = {},
@@ -118,6 +122,7 @@ fun ProfileContent(
             ProfileHeader(uiState = uiState)
 
             SectionHeader(stringResource(R.string.profile_section_profile))
+            ProfileRow(Icons.Outlined.Edit, "Editar perfil", showDivider = true, onClick = onEditProfileClick)
             if (uiState.showMyListings) {
                 ProfileRow(
                     Icons.Outlined.Verified, stringResource(R.string.profile_my_listings),

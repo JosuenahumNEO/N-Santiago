@@ -86,40 +86,15 @@ fun CreateListingStep1Screen(
             Text(stringResource(R.string.create_listing_operation), style = MaterialTheme.typography.labelLarge)
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 SelectableBox(
-                    state.listingType == ListingType.VENTA,
-                    { viewModel.setListingType(ListingType.VENTA) },
-                    Modifier.weight(1f)
-                ) {
-                    Text(stringResource(R.string.create_listing_op_buy), fontWeight = FontWeight.SemiBold)
-                    Text(
-                        stringResource(R.string.create_listing_op_buy_sub),
-                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                SelectableBox(
                     state.listingType == ListingType.RENTA,
                     { viewModel.setListingType(ListingType.RENTA) },
-                    Modifier.weight(1f)
+                    Modifier.fillMaxWidth()
                 ) {
                     Text(stringResource(R.string.create_listing_op_rent), fontWeight = FontWeight.SemiBold)
                     Text(
                         stringResource(R.string.create_listing_op_rent_sub),
                         style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                }
-            }
-
-            // Tipo de inmueble
-            Text(stringResource(R.string.create_listing_property_type), style = MaterialTheme.typography.labelLarge)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(
-                    PropertyType.DEPARTAMENTO to R.string.listing_type_apartment,
-                    PropertyType.CASA to R.string.listing_type_house,
-                    PropertyType.TERRENO to R.string.listing_type_land
-                ).forEach { (type, label) ->
-                    SelectableBox(state.propertyType == type, { viewModel.setPropertyType(type) }, Modifier.weight(1f)) {
-                        Text(stringResource(label), style = MaterialTheme.typography.labelLarge, maxLines = 1)
-                    }
                 }
             }
 
@@ -152,6 +127,7 @@ private fun subtitleFor(op: ListingType?, type: PropertyType?): String {
         op == ListingType.VENTA && type == PropertyType.CASA -> R.string.create_listing_sub_buy_house
         op == ListingType.VENTA -> R.string.create_listing_sub_buy_land
         type == PropertyType.DEPARTAMENTO -> R.string.create_listing_sub_rent_apartment
+        type == PropertyType.CUARTO -> R.string.create_listing_sub_rent_room
         type == PropertyType.CASA -> R.string.create_listing_sub_rent_house
         else -> R.string.create_listing_sub_rent_land
     }
@@ -171,6 +147,7 @@ private fun FieldsCard(state: CreateListingState, vm: CreateListingViewModel) {
     val typeLabel = stringResource(
         when (state.propertyType) {
             PropertyType.DEPARTAMENTO -> R.string.listing_type_apartment
+            PropertyType.CUARTO -> R.string.listing_type_room
             PropertyType.CASA -> R.string.listing_type_house
             else -> R.string.listing_type_land
         }
@@ -251,6 +228,17 @@ private fun FieldsCard(state: CreateListingState, vm: CreateListingViewModel) {
                     vm.update { it.copy(furnished = c) }
                 }
                 // Mascotas permitidas solo aplica al rentar
+                if (isRent) {
+                    CheckRow(stringResource(R.string.create_listing_pets), state.petsAllowed) { c ->
+                        vm.update { it.copy(petsAllowed = c) }
+                    }
+                }
+                CheckRow(stringResource(R.string.create_listing_elevator), state.elevator) { c ->
+                    vm.update { it.copy(elevator = c) }
+                }
+            }
+            PropertyType.CUARTO -> {
+                // Cuarto: solo mascotas (al rentar) y elevador
                 if (isRent) {
                     CheckRow(stringResource(R.string.create_listing_pets), state.petsAllowed) { c ->
                         vm.update { it.copy(petsAllowed = c) }

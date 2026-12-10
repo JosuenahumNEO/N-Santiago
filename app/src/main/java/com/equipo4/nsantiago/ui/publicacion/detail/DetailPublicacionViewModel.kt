@@ -56,6 +56,7 @@ private fun Property.toDetail(): PublicacionDetail {
     val tipoLabel = when (type) {
         PropertyType.CASA -> AppStrings.get(R.string.search_filters_type_house)
         PropertyType.DEPARTAMENTO -> AppStrings.get(R.string.search_filters_type_apartment)
+        PropertyType.CUARTO -> AppStrings.get(R.string.listing_type_room)
         PropertyType.TERRENO -> AppStrings.get(R.string.search_filters_type_land)
     }
     return PublicacionDetail(

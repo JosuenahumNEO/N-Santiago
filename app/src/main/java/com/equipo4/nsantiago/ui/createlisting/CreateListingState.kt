@@ -14,8 +14,8 @@ const val MAX_RULES = 300
 
 data class CreateListingState(
     // ---- Paso 1 ----
-    val listingType: ListingType? = null,
-    val propertyType: PropertyType? = null,
+    val listingType: ListingType? = ListingType.RENTA,
+    val propertyType: PropertyType? = PropertyType.CUARTO,
     val price: String = "",          // solo dígitos
     val area: String = "",           // solo dígitos (solo se pide en Terreno)
     val colonia: String? = null,
@@ -51,6 +51,7 @@ data class CreateListingState(
     // ---- Envío (Paso 4 / vista previa) ----
     val submitting: Boolean = false,
     val submitted: Boolean = false,
+    val sendError: String? = null,
 
     // ---- Control de errores visibles ----
     val touched: Set<String> = emptySet()
@@ -68,6 +69,7 @@ data class CreateListingState(
     val fieldCount: Int
         get() = when (propertyType) {
             PropertyType.DEPARTAMENTO -> if (isRent) 9 else 8
+            PropertyType.CUARTO -> if (isRent) 4 else 3
             PropertyType.CASA -> if (isRent) 8 else 7
             PropertyType.TERRENO -> 4
             null -> 0
@@ -80,6 +82,7 @@ data class CreateListingState(
             return when (propertyType) {
                 PropertyType.DEPARTAMENTO ->
                     bedrooms != null && bathrooms != null && parking != null && floor != null
+                PropertyType.CUARTO -> true
                 PropertyType.CASA ->
                     bedrooms != null && bathrooms != null && parking != null && levels != null
                 PropertyType.TERRENO -> areaValid && landUse != null
@@ -89,7 +92,7 @@ data class CreateListingState(
     val hasLocation get() = latitude != null && longitude != null
 
     val isStep2Valid
-        get() = photos.isNotEmpty() && hasLocation && locationColonia != null && locationConfirmed
+        get() = photos.isNotEmpty() && hasLocation && locationColonia != null
 
     /** Título y descripción son obligatorios; las reglas son opcionales. */
     val isStep3Valid get() = title.isNotBlank() && description.isNotBlank()

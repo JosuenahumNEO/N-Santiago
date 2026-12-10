@@ -126,25 +126,6 @@ private fun PropertyImageCarousel(
             }
         }
 
-        // Corazón de favoritos (círculo blanco)
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(10.dp)
-                .size(34.dp)
-                .clip(CircleShape)
-                .background(Color.White)
-                .clickable { onToggleSave() },
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = if (property.isSaved) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-                contentDescription = stringResource(R.string.property_save_cd),
-                tint = if (property.isSaved) MaterialTheme.colorScheme.primary else CardNavy,
-                modifier = Modifier.size(20.dp)
-            )
-        }
-
         // Puntos de la galería
         if (totalPages > 1) {
             Row(
@@ -263,6 +244,7 @@ private fun PropertyInfoContent(
         ) {
             val (typeText, typeIcon) = when (property.type) {
                 PropertyType.DEPARTAMENTO -> stringResource(R.string.property_short_apartment) to R.drawable.ic_departamento
+                PropertyType.CUARTO -> stringResource(R.string.property_short_room) to R.drawable.ic_departamento
                 PropertyType.CASA -> stringResource(R.string.property_short_house) to R.drawable.ic_casa_relleno_abajo
                 PropertyType.TERRENO -> stringResource(R.string.property_short_land) to R.drawable.ic_terreno
             }

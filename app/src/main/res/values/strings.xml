@@ -898,4 +898,7 @@
     <string name="dialog_delete_title">¿Eliminar tu cuenta?</string>
     <string name="dialog_delete_text">Se borrarán tu perfil, tus anuncios y todos tus datos. Esta acción no se puede deshacer.</string>
     <string name="dialog_delete_placeholder">Escribe ELIMINAR para confirmar</string>
+    <string name="listing_type_room">Cuarto</string>
+    <string name="property_short_room">Cuarto</string>
+    <string name="create_listing_sub_rent_room">Cuarto en renta sin amueblar</string>
 </resources>

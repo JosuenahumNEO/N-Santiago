@@ -49,6 +49,7 @@ fun FakeMapPreview(propertyType: PropertyType, modifier: Modifier = Modifier) {
         PropertyType.CASA -> R.drawable.ic_pin_casa
         PropertyType.TERRENO -> R.drawable.ic_pin_terreno
         PropertyType.DEPARTAMENTO -> R.drawable.ic_pin_departamento
+        PropertyType.CUARTO -> R.drawable.ic_pin_departamento
     }
 
     Box(modifier = modifier) {

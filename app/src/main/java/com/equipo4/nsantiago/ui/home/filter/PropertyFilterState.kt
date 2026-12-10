@@ -126,6 +126,17 @@ fun Property.matchesFilter(filter: PropertyFilterState): Boolean {
                 if (filter.elevador && !this.elevador) return false
             }
         }
+        PropertyType.CUARTO -> {
+            if (filter.bedrooms.isNotEmpty() && !matchMultiSelect(this.bedrooms, filter.bedrooms)) return false
+            if (filter.bathrooms.isNotEmpty() && !matchMultiSelect(this.bathrooms, filter.bathrooms)) return false
+            if (filter.garages.isNotEmpty() && !matchMultiSelect(this.garages, filter.garages)) return false
+            if (filter.piso.isNotEmpty() && !matchMultiSelect(this.piso, filter.piso)) return false
+            if (filter.amueblado && !this.amueblado) return false
+            if (this.listingType == ListingType.RENTA) {
+                if (filter.mascotasPermitidas && !this.mascotasPermitidas) return false
+                if (filter.elevador && !this.elevador) return false
+            }
+        }
         PropertyType.TERRENO -> {
             val superficie = this.superficieSqM ?: this.areaSqM.toDouble()
             if (filter.minSuperficie != null && superficie < filter.minSuperficie) return false
@@ -147,6 +158,7 @@ fun PropertyFilterState.buildSummaryText(): String {
         propertyTypes.size == 1 -> when (propertyTypes.first()) {
             PropertyType.CASA -> AppStrings.get(R.string.search_filters_type_house)
             PropertyType.DEPARTAMENTO -> AppStrings.get(R.string.search_filters_type_apartment)
+            PropertyType.CUARTO -> AppStrings.get(R.string.listing_type_room)
             PropertyType.TERRENO -> AppStrings.get(R.string.search_filters_type_land)
         }
         propertyTypes.size > 1 -> "${propertyTypes.size} tipos"

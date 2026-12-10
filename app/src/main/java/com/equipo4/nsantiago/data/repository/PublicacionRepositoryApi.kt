@@ -38,7 +38,8 @@ class PublicacionRepositoryApi(context: Context) : PropiedadRepository {
         }
     }
 
-    override fun observeAll(): Flow<List<Property>> = properties
+    override fun observeAll(): Flow<List<Property>> =
+        properties.map { list -> list.filter { it.type != PropertyType.TERRENO } }
     override fun observeSaved(): Flow<List<Property>> = properties.map { it.filter { p -> p.isSaved } }
 
     override suspend fun getById(propertyId: String): Property? {
@@ -59,6 +60,7 @@ class PublicacionRepositoryApi(context: Context) : PropiedadRepository {
     private fun PublicacionDto.toProperty(): Property {
         val propertyType = when (tipo?.uppercase()) {
             "DEPARTAMENTO" -> PropertyType.DEPARTAMENTO
+            "CUARTO" -> PropertyType.CUARTO
             "TERRENO" -> PropertyType.TERRENO
             else -> PropertyType.CASA
         }

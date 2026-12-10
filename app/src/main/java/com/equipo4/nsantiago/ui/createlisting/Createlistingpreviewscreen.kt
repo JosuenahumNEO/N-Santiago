@@ -51,6 +51,7 @@ fun CreateListingPreviewScreen(
                 state.bathrooms?.let { add("$it $bathroomsLabel") }
                 state.parking?.let { add("$it $parkingLabel") }
             }
+            PropertyType.CUARTO -> Unit
             PropertyType.TERRENO -> add("${state.area} m²")
             null -> Unit
         }
@@ -59,7 +60,7 @@ fun CreateListingPreviewScreen(
     Scaffold(
         containerColor = cs.surface,
         topBar = {
-            Column(Modifier.background(cs.surface)) {
+            Column(Modifier.background(cs.surface).statusBarsPadding()) {
                 Row(
                     Modifier.fillMaxWidth().background(cs.primaryContainer).padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -92,6 +93,9 @@ fun CreateListingPreviewScreen(
                 Modifier.background(cs.surface).navigationBarsPadding().padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                state.sendError?.let {
+                    Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                }
                 Button(
                     onClick = { viewModel.submit() },
                     enabled = !state.submitting && !state.submitted,

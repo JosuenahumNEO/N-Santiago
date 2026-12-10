@@ -1,5 +1,10 @@
 package com.equipo4.nsantiago.ui.home.list
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.delay
 import android.app.Activity
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
@@ -22,7 +27,6 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Apartment
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Landscape
-import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material3.*
@@ -132,14 +136,6 @@ fun HomeScreen(
             ) {
                 item(key = "banner") { HomeBanner() }
 
-                item(key = "categories") {
-                    CategoriesSection(
-                        selected = uiState.filterState.propertyTypes,
-                        onToggle = { viewModel.onTypeToggled(it) },
-                        onSeeAll = { viewModel.onTypeToggled(null) }
-                    )
-                }
-
                 item(key = "featured_title") {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -226,13 +222,6 @@ private fun HomeHeader(
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f)
             )
-            IconButton(onClick = onNotificationsClick) {
-                Icon(
-                    imageVector = Icons.Outlined.Notifications,
-                    contentDescription = "Notificaciones",
-                    tint = Color.White
-                )
-            }
         }
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -278,78 +267,88 @@ private fun HomeHeader(
 
             Spacer(modifier = Modifier.width(8.dp))
 
-            Icon(
-                imageVector = Icons.Outlined.Tune,
-                contentDescription = stringResource(R.string.home_filter_btn),
-                tint = if (hasFilters) cs.primary else cs.onSurface,
-                modifier = Modifier
-                    .size(22.dp)
-                    .clickable { onFilterClick() }
-            )
-
-            Spacer(modifier = Modifier.width(12.dp))
-
-            Icon(
-                imageVector = Icons.Outlined.LocationOn,
-                contentDescription = stringResource(R.string.home_view_map),
-                tint = cs.onSurface,
-                modifier = Modifier
-                    .size(22.dp)
-                    .clickable {
-                        val now = System.currentTimeMillis()
-                        if (now - lastToggleTime > 400) {
-                            lastToggleTime = now
-                            onToggleToMap()
-                        }
-                    }
-            )
         }
     }
 }
 
-/** Banner con foto y mensaje de bienvenida. */
+/** Datos de cada diapositiva del banner. */
+private data class BannerSlide(val imageRes: Int, val text: String)
+
+/** Carrusel automático del banner con puntos que siguen la diapositiva actual. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun HomeBanner() {
+    val slides = listOf(
+        BannerSlide(R.drawable.prop_casa_fachada, "Encuentra el hogar\nperfecto en Manzanillo"),
+        BannerSlide(R.drawable.prop_depto_fachada, "Casas y departamentos\nen renta"),
+        BannerSlide(R.drawable.prop_depto_fachada2, "Renta sin complicaciones\ncerca de ti")
+    )
+    val pagerState = rememberPagerState(pageCount = { slides.size })
+
+    LaunchedEffect(pagerState) {
+        while (true) {
+            delay(4000)
+            pagerState.animateScrollToPage((pagerState.currentPage + 1) % slides.size)
+        }
+    }
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(150.dp)
             .clip(RoundedCornerShape(20.dp))
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.prop_depto_fachada),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
+        HorizontalPager(
+            state = pagerState,
             modifier = Modifier.fillMaxSize()
-        )
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(Color.Transparent, Color(0xCC0F2540))
-                    )
+        ) { page ->
+            val slide = slides[page]
+            Box(modifier = Modifier.fillMaxSize()) {
+                Image(
+                    painter = painterResource(id = slide.imageRes),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
                 )
-        )
-        Text(
-            text = "Encuentra el hogar\nperfecto en Manzanillo ♡",
-            color = Color.White,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
-            lineHeight = 24.sp,
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(start = 16.dp, bottom = 22.dp)
-        )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                colors = listOf(Color.Transparent, Color(0xCC0F2540))
+                            )
+                        )
+                )
+                Text(
+                    text = slide.text,
+                    color = Color.White,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    lineHeight = 24.sp,
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(start = 16.dp, bottom = 22.dp)
+                )
+            }
+        }
+
         Row(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Box(Modifier.size(7.dp).background(MaterialTheme.colorScheme.primary, CircleShape))
-            Box(Modifier.size(5.dp).background(Color.White.copy(alpha = 0.6f), CircleShape))
-            Box(Modifier.size(5.dp).background(Color.White.copy(alpha = 0.6f), CircleShape))
+            slides.indices.forEach { i ->
+                val active = pagerState.currentPage == i
+                Box(
+                    modifier = Modifier
+                        .size(if (active) 7.dp else 5.dp)
+                        .background(
+                            if (active) Color.White else Color.White.copy(alpha = 0.55f),
+                            CircleShape
+                        )
+                )
+            }
         }
     }
 }
@@ -360,7 +359,7 @@ private data class CategoryUi(
     val type: PropertyType
 )
 
-/** Categorías: Casas, Departamentos, Terrenos. Tocar una la activa como filtro. */
+/** Categorías: Casas y Departamentos. Tocar una la activa como filtro. */
 @Composable
 private fun CategoriesSection(
     selected: Set<PropertyType>,
@@ -370,8 +369,7 @@ private fun CategoriesSection(
     val cs = MaterialTheme.colorScheme
     val categories = listOf(
         CategoryUi("Casas", Icons.Outlined.Home, PropertyType.CASA),
-        CategoryUi("Departamentos", Icons.Outlined.Apartment, PropertyType.DEPARTAMENTO),
-        CategoryUi("Terrenos", Icons.Outlined.Landscape, PropertyType.TERRENO)
+        CategoryUi("Departamentos", Icons.Outlined.Apartment, PropertyType.DEPARTAMENTO)
     )
 
     Column(modifier = Modifier.fillMaxWidth()) {

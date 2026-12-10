@@ -210,8 +210,7 @@ fun SearchFiltersScreen(
                 ) {
                     val types = listOf(
                         PropertyType.DEPARTAMENTO to stringResource(R.string.search_filters_type_apartment),
-                        PropertyType.CASA to stringResource(R.string.search_filters_type_house),
-                        PropertyType.TERRENO to stringResource(R.string.search_filters_type_land)
+                        PropertyType.CASA to stringResource(R.string.search_filters_type_house)
                     )
                     types.forEach { (type, label) ->
                         val selected = type in state.propertyTypes

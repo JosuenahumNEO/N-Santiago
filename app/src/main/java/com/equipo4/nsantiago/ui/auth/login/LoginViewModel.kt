@@ -73,15 +73,41 @@ class LoginViewModel(
     fun onLoginClicked() {
         val currentState = _uiState.value
         if (!currentState.isFormValid || currentState.isLoading) return
-        val correo = currentState.email.trim().ifBlank { "usuario@nsantiago.demo" }
-        sessionManager.saveSession(
-            token = "sesion-simulada",
-            userId = 1,
-            nombre = "Usuario N'Santiago",
-            rol = "VENDEDOR",
-            correo = correo
-        )
-        _uiState.update { it.copy(isLoading = false, isSuccess = true, errorMessage = null) }
+        _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+
+        viewModelScope.launch {
+            try {
+                val response = authApi.login(
+                    LoginRequest(
+                        correo = currentState.email.trim(),
+                        contrasena = currentState.password
+                    )
+                )
+                val body = response.body()
+                if (response.isSuccessful && body != null) {
+                    sessionManager.saveSession(
+                        token = body.token,
+                        userId = body.usuario.id,
+                        nombre = body.usuario.nombre,
+                        rol = body.usuario.rol,
+                        correo = body.usuario.correo
+                    )
+                    _uiState.update { it.copy(isLoading = false, isSuccess = true, errorMessage = null) }
+                } else {
+                    val raw = response.errorBody()?.string()
+                    _uiState.update {
+                        it.copy(isLoading = false, errorMessage = parseErrorMessage(response.code(), raw))
+                    }
+                }
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = AppStrings.get(R.string.auth_error_connection, e.message.orEmpty())
+                    )
+                }
+            }
+        }
     }
 
     /**

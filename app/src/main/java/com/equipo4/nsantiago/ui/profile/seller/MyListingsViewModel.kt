@@ -85,6 +85,7 @@ class MyListingsViewModel(application: Application) : AndroidViewModel(applicati
     private fun PublicacionDto.toProperty(): Property {
         val type = when (tipo?.uppercase()) {
             "DEPARTAMENTO" -> PropertyType.DEPARTAMENTO
+            "CUARTO" -> PropertyType.CUARTO
             "TERRENO" -> PropertyType.TERRENO
             else -> PropertyType.CASA
         }

@@ -34,6 +34,7 @@ import java.util.Locale
 @StringRes
 internal fun propertyTypeRes(type: PropertyType?): Int = when (type) {
     PropertyType.DEPARTAMENTO -> R.string.listing_type_apartment
+    PropertyType.CUARTO -> R.string.listing_type_room
     PropertyType.CASA -> R.string.listing_type_house
     else -> R.string.listing_type_land
 }
@@ -201,6 +202,10 @@ private fun propertyRows(state: CreateListingState): List<Pair<String, String>> 
                 add(parking to "${state.parking}")
                 add(floor to if (state.floor == 0) ground else "${state.floor}")
                 add(furnished to state.furnished.yn())
+                if (state.isRent) add(pets to state.petsAllowed.yn())
+                add(elevator to state.elevator.yn())
+            }
+            PropertyType.CUARTO -> {
                 if (state.isRent) add(pets to state.petsAllowed.yn())
                 add(elevator to state.elevator.yn())
             }

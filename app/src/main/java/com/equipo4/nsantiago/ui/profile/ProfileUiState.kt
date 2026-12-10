@@ -34,10 +34,6 @@ data class ProfileUiState(
 
     // Única fuente de verdad de qué opciones ve cada rol.
     val showMyListings: Boolean get() = true
-    val showAccountAdmin: Boolean get() = true
-    val showAdminPanel: Boolean
-        get() = when (role) {
-            UserRole.ADMIN, UserRole.SUPER_ADMIN -> true
-            UserRole.COMPRADOR, UserRole.VENDEDOR -> false
-        }
+    val showAccountAdmin: Boolean get() = false
+    val showAdminPanel: Boolean get() = false
 }

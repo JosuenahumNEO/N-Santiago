@@ -79,11 +79,9 @@ fun NSantiagoBottomBar(
     }
 
     val left = listOf(
-        NavItem(0, "Inicio", Icons.Outlined.HomeOutlinedIcon, Icons.Filled.HomeFilledIcon),
-        NavItem(1, "Favoritos", Icons.Outlined.FavoriteBorder, Icons.Filled.FavoriteFilledIcon)
+        NavItem(0, "Inicio", Icons.Outlined.HomeOutlinedIcon, Icons.Filled.HomeFilledIcon)
     )
     val right = listOf(
-        NavItem(2, "Notificaciones", Icons.Outlined.NotificationsOutlinedIcon, Icons.Filled.NotificationsFilledIcon),
         NavItem(3, "Perfil", Icons.Outlined.PersonOutlinedIcon, Icons.Filled.PersonFilledIcon)
     )
 

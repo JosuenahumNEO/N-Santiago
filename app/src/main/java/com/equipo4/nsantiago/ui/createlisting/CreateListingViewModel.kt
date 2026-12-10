@@ -163,7 +163,7 @@ class CreateListingViewModel(application: Application) : AndroidViewModel(applic
     fun submit() {
         if (_state.value.submitting || _state.value.submitted) return
         viewModelScope.launch {
-            _state.update { it.copy(submitting = true) }
+            _state.update { it.copy(submitting = true, sendError = null) }
             try {
                 val s = _state.value
                 val request = CrearPublicacionRequest(
@@ -209,10 +209,15 @@ class CreateListingViewModel(application: Application) : AndroidViewModel(applic
                     }
                     _state.update { it.copy(submitting = false, submitted = true) }
                 } else {
-                    _state.update { it.copy(submitting = false) }
+                    val raw = response.errorBody()?.string().orEmpty()
+                    _state.update {
+                        it.copy(submitting = false, sendError = "Error ${response.code()}: ${raw.take(300)}")
+                    }
                 }
-            } catch (_: Exception) {
-                _state.update { it.copy(submitting = false) }
+            } catch (e: Exception) {
+                _state.update {
+                    it.copy(submitting = false, sendError = "No se pudo enviar: ${e.message ?: e.javaClass.simpleName}")
+                }
             }
         }
     }

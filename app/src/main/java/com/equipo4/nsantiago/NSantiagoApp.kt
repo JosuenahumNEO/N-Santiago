@@ -53,6 +53,8 @@ import com.equipo4.nsantiago.ui.createlisting.CreateListingStep3Screen
 import com.equipo4.nsantiago.ui.createlisting.CreateListingStep4Screen
 import com.equipo4.nsantiago.ui.createlisting.CreateListingViewModel
 import com.equipo4.nsantiago.ui.home.list.HomeScreen
+import com.equipo4.nsantiago.ui.profile.ProfileScreen
+import com.equipo4.nsantiago.ui.profile.seller.EditProfileScreen
 import com.equipo4.nsantiago.ui.profile.seller.MyListingsScreen
 import com.equipo4.nsantiago.ui.publicacion.detail.DetailPublicacionScreen
 import com.equipo4.nsantiago.ui.theme.NSantiagoTheme
@@ -64,6 +66,8 @@ object AppRoutes {
     const val HOME = "home"
     const val PUBLICACION_DETAIL = "publicacion_detail"
     const val MY_LISTINGS = "my_listings"
+    const val PROFILE = "profile"
+    const val EDIT_PROFILE = "edit_profile"
     const val CREATE_LISTING_GRAPH = "create_listing_graph"
     const val CREATE_LISTING_STEP1 = "create_listing_step1"
     const val CREATE_LISTING_STEP2 = "create_listing_step2"
@@ -97,20 +101,10 @@ fun NSantiagoApp() {
     val navController = rememberNavController()
     val context = LocalContext.current
     val sessionManager = remember { SessionManager(context) }
-    remember {
-        sessionManager.saveSession(
-            token = "sesion-simulada",
-            userId = 1,
-            nombre = "Usuario N'Santiago",
-            rol = "VENDEDOR",
-            correo = "usuario@nsantiago.demo"
-        )
-        true
-    }
 
     NavHost(
         navController = navController,
-        startDestination = AppRoutes.HOME
+        startDestination = AppRoutes.VISITOR
     ) {
         composable(AppRoutes.VISITOR) {
             VisitorScreen(onIngresar = { navController.navigate(AppRoutes.LOGIN) })
@@ -147,7 +141,7 @@ fun NSantiagoApp() {
                 onToggleToMap = {},
                 onFilterClick = {},
                 onBottomTabSelected = { index ->
-                    if (index == 3) navController.navigate(AppRoutes.MY_LISTINGS)
+                    if (index == 3) navController.navigate(AppRoutes.PROFILE)
                     if (index == TAB_PUBLISH) navController.navigate(AppRoutes.CREATE_LISTING_GRAPH)
                 }
             )
@@ -163,6 +157,40 @@ fun NSantiagoApp() {
                 onBackClick = { navController.popBackStack() },
                 onReportClick = {},
                 onEditClick = {}
+            )
+        }
+
+        composable(AppRoutes.PROFILE) {
+            ProfileScreen(
+                onMyListingsClick = { navController.navigate(AppRoutes.MY_LISTINGS) },
+                onEditProfileClick = { navController.navigate(AppRoutes.EDIT_PROFILE) },
+                onLogoutClick = {
+                    sessionManager.clearSession()
+                    navController.navigate(AppRoutes.VISITOR) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                },
+                onSessionExpired = {
+                    sessionManager.clearSession()
+                    navController.navigate(AppRoutes.LOGIN) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                },
+                onBottomTabSelected = { index ->
+                    if (index == 0) navController.navigate(AppRoutes.HOME)
+                    if (index == TAB_PUBLISH) navController.navigate(AppRoutes.CREATE_LISTING_GRAPH)
+                }
+            )
+        }
+
+        composable(AppRoutes.EDIT_PROFILE) {
+            EditProfileScreen(
+                onNavigateToMyListingsWithSnackbar = { navController.popBackStack() },
+                onNavigateToAccount = { navController.popBackStack() },
+                onBottomTabSelected = { index ->
+                    if (index == 0) navController.navigate(AppRoutes.HOME)
+                    if (index == TAB_PUBLISH) navController.navigate(AppRoutes.CREATE_LISTING_GRAPH)
+                }
             )
         }
 

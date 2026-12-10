@@ -6,7 +6,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 object NetworkClient {
     // Dirección IP local por defecto para el emulador Android apuntando a Ktor/Docker en puerto 8080
     //private const val BASE_URL = "http://192.168.100.8:8080/"
-    private const val BASE_URL = "https://nsantiagoapi-production.up.railway.app/"
+    private const val BASE_URL = "https://nearhouseapi-production.up.railway.app/"
 
     private val retrofit: Retrofit by lazy {
         Retrofit.Builder()
