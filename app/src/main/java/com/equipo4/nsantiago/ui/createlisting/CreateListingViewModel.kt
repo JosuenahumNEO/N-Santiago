@@ -14,6 +14,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
+import com.equipo4.nsantiago.util.PhotoProcessor
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.google.gson.Gson
 import com.equipo4.nsantiago.network.CuartoEnvio
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -189,13 +192,16 @@ class CreateListingViewModel(application: Application) : AndroidViewModel(applic
                 val datosPart = MultipartBody.Part.createFormData(
                     "datos", null, datosJson.toRequestBody("application/json".toMediaTypeOrNull())
                 )
-                val fotosParts = s.photos.mapIndexedNotNull { index, path ->
-                    val file = File(path)
-                    if (!file.exists()) null
-                    else MultipartBody.Part.createFormData(
-                        "fotos", "cuarto_$index.jpg",
-                        file.asRequestBody("image/jpeg".toMediaTypeOrNull())
-                    )
+                // Las fotos de la cámara pesan de más: se comprimen antes de subirlas
+                val fotosParts = withContext(Dispatchers.IO) {
+                    s.photos.mapIndexedNotNull { index, path ->
+                        PhotoProcessor.comprimirArchivo(path)?.let { jpeg ->
+                            MultipartBody.Part.createFormData(
+                                "fotos", "cuarto_$index.jpg",
+                                jpeg.toRequestBody("image/jpeg".toMediaTypeOrNull())
+                            )
+                        }
+                    }
                 }
                 val response = api.crearCuarto(datosPart, fotosParts)
                 val created = response.body()
