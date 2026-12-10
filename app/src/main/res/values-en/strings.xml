@@ -748,6 +748,7 @@
     <string name="login_error_429">Too many attempts. Wait a few minutes</string>
     <string name="error_unexpected_retry">An unexpected error occurred. Please try again.</string>
     <string name="signup_error_email_taken">The email is already registered or is not valid.</string>
+    <string name="signup_error_invalid_data">Could not create the account. Check the information and try again.</string>
     <string name="signup_error_network">Could not connect to the server. Check your internet connection.</string>
     <string name="signup_error_otp_expired">The code is incorrect or has expired.</string>
     <string name="error_server_connection">Error connecting to the server.</string>
@@ -758,6 +759,7 @@
     <string name="signup_email_err_ext">Must include a valid extension (e.g. .com, .mx, .edu.mx)</string>
     <string name="signup_email_err_format">Invalid email format</string>
     <string name="signup_pw_err_length">The password must be at least 8 characters long</string>
+    <string name="signup_pw_err_max_length">The password cannot exceed 72 characters</string>
     <string name="signup_pw_err_lower">Must include at least one lowercase letter</string>
     <string name="signup_pw_err_upper">Must include at least one uppercase letter</string>
     <string name="signup_pw_err_digit">Must include at least one number</string>

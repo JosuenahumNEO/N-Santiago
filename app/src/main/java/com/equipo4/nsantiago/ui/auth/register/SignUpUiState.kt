@@ -14,6 +14,7 @@ data class SignUpUiState(
     val step: SignUpStep = SignUpStep.FORM,
     val email: String = "",
     val emailErrorMessage: String? = null,
+    val formErrorMessage: String? = null,
     val password: String = "",
     val confirmPassword: String = "",
     val isTermsAccepted: Boolean = false,
@@ -85,13 +86,14 @@ data class SignUpUiState(
 
     // Validaciones de Contraseña
     private val hasMinLength: Boolean get() = password.length >= 8
+    private val hasMaxLength: Boolean get() = password.length <= 72
     private val hasLowercase: Boolean get() = password.any { it.isLowerCase() }
     private val hasUppercase: Boolean get() = password.any { it.isUpperCase() }
     private val hasDigit: Boolean get() = password.any { it.isDigit() }
     private val hasNoRepeatedDigits: Boolean get() = !Regex("([0-9])\\1").containsMatchIn(password)
 
     val isPasswordValid: Boolean
-        get() = hasMinLength && hasLowercase && hasUppercase && hasDigit && hasNoRepeatedDigits
+        get() = hasMinLength && hasMaxLength && hasLowercase && hasUppercase && hasDigit && hasNoRepeatedDigits
 
     val showPasswordError: Boolean
         get() = password.isNotEmpty() && !isPasswordValid
@@ -100,6 +102,7 @@ data class SignUpUiState(
         get() {
             if (password.isEmpty()) return null
             if (!hasMinLength) return AppStrings.get(R.string.signup_pw_err_length)
+            if (!hasMaxLength) return AppStrings.get(R.string.signup_pw_err_max_length)
             if (!hasLowercase) return AppStrings.get(R.string.signup_pw_err_lower)
             if (!hasUppercase) return AppStrings.get(R.string.signup_pw_err_upper)
             if (!hasDigit) return AppStrings.get(R.string.signup_pw_err_digit)

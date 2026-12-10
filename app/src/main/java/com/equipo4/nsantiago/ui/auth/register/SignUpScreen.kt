@@ -306,6 +306,17 @@ private fun SignUpFormContent(
                 )
             }
 
+            uiState.formErrorMessage?.let { message ->
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = message,
+                    color = cs.error,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
             Spacer(modifier = Modifier.height(20.dp))
 
             Button(

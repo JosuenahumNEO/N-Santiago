@@ -38,15 +38,15 @@ class SignUpViewModel(
     private var timerJob: Job? = null
 
     fun onEmailChanged(email: String) {
-        _uiState.update { it.copy(email = email) }
+        _uiState.update { it.copy(email = email, emailErrorMessage = null, formErrorMessage = null) }
     }
 
     fun onPasswordChanged(password: String) {
-        _uiState.update { it.copy(password = password) }
+        _uiState.update { it.copy(password = password, formErrorMessage = null) }
     }
 
     fun onConfirmPasswordChanged(confirmPassword: String) {
-        _uiState.update { it.copy(confirmPassword = confirmPassword) }
+        _uiState.update { it.copy(confirmPassword = confirmPassword, formErrorMessage = null) }
     }
 
     fun onTermsAcceptedChanged(isAccepted: Boolean) {
@@ -62,7 +62,9 @@ class SignUpViewModel(
         if (!state.isFormValid) return
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, emailErrorMessage = null) }
+            _uiState.update {
+                it.copy(isLoading = true, emailErrorMessage = null, formErrorMessage = null)
+            }
             try {
                 val cleanEmail = state.email.trim()
                 val localName = cleanEmail.substringBefore("@").replaceFirstChar { it.uppercase() }
@@ -96,10 +98,15 @@ class SignUpViewModel(
                     }
                 } else {
                     val rawError = response.errorBody()?.string()
+                    val message = parseError(
+                        rawError,
+                        AppStrings.get(R.string.signup_error_invalid_data)
+                    )
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            emailErrorMessage = parseError(rawError, AppStrings.get(R.string.signup_error_email_taken))
+                            emailErrorMessage = message.takeIf { response.code() == 409 },
+                            formErrorMessage = message.takeIf { response.code() != 409 }
                         )
                     }
                 }
@@ -107,12 +114,12 @@ class SignUpViewModel(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        emailErrorMessage = AppStrings.get(R.string.signup_error_network)
+                        formErrorMessage = AppStrings.get(R.string.signup_error_network)
                     )
                 }
             } catch (e: Exception) {
                 _uiState.update {
-                    it.copy(isLoading = false, emailErrorMessage = AppStrings.get(R.string.error_unexpected))
+                    it.copy(isLoading = false, formErrorMessage = AppStrings.get(R.string.error_unexpected))
                 }
             }
         }
