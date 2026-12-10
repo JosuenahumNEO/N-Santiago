@@ -164,7 +164,7 @@ private fun RowScope.PublishItem(onClick: () -> Unit) {
         Box(
             modifier = Modifier
                 .size(width = 56.dp, height = 32.dp)
-                .background(cs.primary, CircleShape)
+                .background(cs.primary, CircleShape),
                 
             contentAlignment = Alignment.Center
         ) {
