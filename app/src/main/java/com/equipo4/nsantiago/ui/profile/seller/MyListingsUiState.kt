@@ -4,7 +4,7 @@ import com.equipo4.nsantiago.domain.model.Property
 import com.equipo4.nsantiago.ui.profile.UserRole
 
 enum class ListingStatus(val label: String, val colorHex: Long) {
-    IN_REVIEW("En revisión", 0xFF0F7D8A), // Naranja
+    IN_REVIEW("En revisión", 0xFFF97316), // Naranja
     PUBLISHED("Publicado", 0xFF22C55E),   // Verde
     REJECTED("Rechazado", 0xFFEF4444)     // Rojo
 }

@@ -1,5 +1,11 @@
 package com.equipo4.nsantiago
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.equipo4.nsantiago.R
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
@@ -285,15 +291,16 @@ fun NSantiagoApp() {
 
 @Composable
 private fun VisitorScreen(onIngresar: () -> Unit) {
-    val primary = 0xFF0F7D8A
+    val primary = 0xFFEE6A2B
 
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(72.dp)
                     .background(androidx.compose.ui.graphics.Color(primary))
+                    .statusBarsPadding()
+                    .height(72.dp)
                     .padding(horizontal = 20.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -326,24 +333,28 @@ private fun VisitorScreen(onIngresar: () -> Unit) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    repeat(2) {
-                        Box(
+                    listOf(R.drawable.prop_casa_recamara, R.drawable.prop_depto_sala).forEach { foto ->
+                        Image(
+                            painter = painterResource(foto),
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
                             modifier = Modifier
                                 .weight(1f)
                                 .height(140.dp)
-                                .background(androidx.compose.ui.graphics.Color(0xFFE5E7EB), RoundedCornerShape(10.dp)),
-                            contentAlignment = Alignment.Center
-                        ) { Text("foto", color = androidx.compose.ui.graphics.Color.Gray) }
+                                .clip(RoundedCornerShape(10.dp))
+                        )
                     }
                 }
 
-                Box(
+                Image(
+                    painter = painterResource(R.drawable.prop_casa_fachada),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(180.dp)
-                        .background(androidx.compose.ui.graphics.Color(0xFFE5E7EB), RoundedCornerShape(10.dp)),
-                    contentAlignment = Alignment.Center
-                ) { Text("foto", color = androidx.compose.ui.graphics.Color.Gray) }
+                        .clip(RoundedCornerShape(10.dp))
+                )
 
                 Text(
                     "Cuartos sin amueblar en Santiago, Manzanillo, Col.",

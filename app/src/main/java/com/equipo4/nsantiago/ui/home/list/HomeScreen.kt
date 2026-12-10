@@ -83,10 +83,11 @@ fun HomeScreen(
     DisposableEffect(isDark) {
         val window = (view.context as? Activity)?.window
         val controller = window?.let { WindowCompat.getInsetsController(it, view) }
-        controller?.isAppearanceLightStatusBars = !isDark
+        controller?.isAppearanceLightStatusBars = false
         onDispose { controller?.isAppearanceLightStatusBars = !isDark }
     }
 
+    // Recarga los anuncios cada vez que se entra al Home
     LaunchedEffect(Unit) { viewModel.refresh() }
 
     LaunchedEffect(uiState.sortOption) {
@@ -136,6 +137,8 @@ fun HomeScreen(
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                item(key = "banner") { HomeBanner() }
+
                 item(key = "featured_title") {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -143,7 +146,7 @@ fun HomeScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Disponibles ahora",
+                            text = "Propiedades destacadas",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -199,7 +202,7 @@ private fun HomeHeader(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(cs.background)
+            .background(NSantiagoNavy, RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))
             .statusBarsPadding()
             .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 16.dp)
     ) {
@@ -216,8 +219,8 @@ private fun HomeHeader(
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(
-                text = "Cuartos en Santiago",
-                color = cs.onBackground,
+                text = "N'Santiago",
+                color = Color.White,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f)
@@ -230,9 +233,8 @@ private fun HomeHeader(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp)
-                .clip(CircleShape)
+                .clip(RoundedCornerShape(14.dp))
                 .background(cs.surface)
-                .border(1.dp, cs.outline, CircleShape)
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -316,7 +318,7 @@ private fun HomeBanner() {
                         .fillMaxSize()
                         .background(
                             Brush.verticalGradient(
-                                colors = listOf(Color.Transparent, Color(0xCC0F3B40))
+                                colors = listOf(Color.Transparent, Color(0xCC0F2540))
                             )
                         )
                 )

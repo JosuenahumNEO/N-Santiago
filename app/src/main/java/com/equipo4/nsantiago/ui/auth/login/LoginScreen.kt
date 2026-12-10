@@ -90,7 +90,7 @@ private fun LoginContent(
     val canSubmit = uiState.isFormValid && !uiState.isLoading
     val cs = MaterialTheme.colorScheme
     val isDark = cs.background.luminance() < 0.5f
-    val headerColor = if (isDark) NSantiagoNavyDeep else Color(0xFFF1F9FA)
+    val headerColor = if (isDark) NSantiagoNavyDeep else Color(0xFFF1F4FA)
 
     val fieldColors = OutlinedTextFieldDefaults.colors(
         focusedContainerColor = cs.surface,

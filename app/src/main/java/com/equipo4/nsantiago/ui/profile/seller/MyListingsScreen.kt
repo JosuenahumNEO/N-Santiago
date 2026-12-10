@@ -34,10 +34,14 @@ import coil.compose.AsyncImage
 // Si tu componente de tarjeta en 'home' tiene otro nombre, cambia este import:
 // import com.equipo4.nsantiago.ui.home.NOMBRE_DE_TU_TARJETA
 
-private val TextDark = Color(0xFF1F3537)
-private val SubtitleGray = Color(0xFF6B7280)
-private val AvatarBg = Color(0xFFE2F9FC)
-private val PrimaryButtonBg = Color(0xFF0F7D8A)
+// Colores tomados del tema para que respeten el modo oscuro
+private val TextDark: Color
+    @Composable get() = MaterialTheme.colorScheme.onSurface
+private val SubtitleGray: Color
+    @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
+private val AvatarBg: Color
+    @Composable get() = MaterialTheme.colorScheme.primaryContainer
+private val PrimaryButtonBg = Color(0xFFEE6A2B)
 
 @Composable
 fun MyListingsScreen(
@@ -59,7 +63,7 @@ fun MyListingsScreen(
 
     Scaffold(
         bottomBar = { NSantiagoBottomBar(selectedTab = 3, onTabSelected = onBottomTabSelected) },
-        containerColor = Color.White
+        containerColor = MaterialTheme.colorScheme.background
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier
@@ -155,7 +159,7 @@ private fun HeaderSection(
                 Icon(
                     imageVector = Icons.Outlined.Person,
                     contentDescription = null,
-                    tint = Color(0xFF14A5B5),
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.size(50.dp)
                 )
             }
@@ -280,8 +284,8 @@ private fun ListingCard(
             .fillMaxWidth()
             .padding(horizontal = 20.dp, vertical = 6.dp),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        border = BorderStroke(1.dp, Color(0xFFE5E7EB))
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -289,7 +293,7 @@ private fun ListingCard(
                     modifier = Modifier
                         .size(92.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFFE5E7EB)),
+                        .background(MaterialTheme.colorScheme.surfaceVariant),
                     contentAlignment = Alignment.Center
                 ) {
                     val photoUrl = item.property.imageUrls.firstOrNull()
@@ -317,7 +321,7 @@ private fun ListingCard(
                     Text(
                         text = "$${item.property.price.toInt()} /mensual",
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF6CA7AE)
+                        color = Color(0xFF6C8DAE)
                     )
                     Spacer(Modifier.height(6.dp))
                     StatusChip(item.status)
@@ -331,7 +335,10 @@ private fun ListingCard(
                 }
                 Button(
                     onClick = { showDeleteDialog = true },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF112527)),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.onSurface,
+                        contentColor = MaterialTheme.colorScheme.surface
+                    ),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text("Borrar")

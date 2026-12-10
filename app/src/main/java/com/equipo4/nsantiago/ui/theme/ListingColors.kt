@@ -15,19 +15,19 @@ enum class NoticeTone { WARNING, SUCCESS, DANGER, INFO, NEUTRAL }
 
 private fun palette(tone: NoticeTone, isDark: Boolean): TagColors = if (isDark) {
     when (tone) {
-        NoticeTone.WARNING -> TagColors(Color(0xFF103438), Color(0xFFFBBF24))
+        NoticeTone.WARNING -> TagColors(Color(0xFF382A10), Color(0xFFFBBF24))
         NoticeTone.SUCCESS -> TagColors(Color(0xFF143821), Color(0xFF4ADE80))
         NoticeTone.DANGER -> TagColors(Color(0xFF3B1818), Color(0xFFF87171))
-        NoticeTone.INFO -> TagColors(Color(0xFF123B40), Color(0xFF6BE1EF))
-        NoticeTone.NEUTRAL -> TagColors(Color(0xFF243335), Color(0xFF94B4B8))
+        NoticeTone.INFO -> TagColors(Color(0xFF122840), Color(0xFF60A5FA))
+        NoticeTone.NEUTRAL -> TagColors(Color(0xFF242C35), Color(0xFF94A3B8))
     }
 } else {
     when (tone) {
-        NoticeTone.WARNING -> TagColors(Color(0xFFE3F9FC), Color(0xFF14A7B8))
+        NoticeTone.WARNING -> TagColors(Color(0xFFFFF1E0), Color(0xFFC2620A))
         NoticeTone.SUCCESS -> TagColors(Color(0xFFE3F5EA), Color(0xFF1F7A45))
         NoticeTone.DANGER -> TagColors(Color(0xFFFDE8E8), Color(0xFFC62828))
-        NoticeTone.INFO -> TagColors(Color(0xFFE3F1F3), Color(0xFF0F3B40))
-        NoticeTone.NEUTRAL -> TagColors(Color(0xFFEEF2F3), Color(0xFF566070))
+        NoticeTone.INFO -> TagColors(Color(0xFFE3EAF3), Color(0xFF0F2540))
+        NoticeTone.NEUTRAL -> TagColors(Color(0xFFEEF0F3), Color(0xFF566070))
     }
 }
 
@@ -52,7 +52,7 @@ fun listingStatusColors(status: ListingStatus?): TagColors = noticeColors(status
 
 /** Color de acento (botones principales) del módulo de administración: azul del Figma. */
 @Composable
-fun adminAccent(): Color = Color(0xFF0F7D8A)
+fun adminAccent(): Color = Color(0xFFEE6A2B)
 
 @Composable
 fun onAdminAccent(): Color = Color.White

@@ -30,8 +30,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.equipo4.nsantiago.R
-import com.equipo4.nsantiago.domain.model.PropertyType
-import com.equipo4.nsantiago.ui.common.FakeMapPreview
 import com.equipo4.nsantiago.ui.theme.nsantiagoColors
 import com.equipo4.nsantiago.util.AppStrings
 
@@ -138,154 +136,166 @@ fun DetailPublicacionScreen(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun DetailContent(
     pub: PublicacionDetail,
     onReportClick: () -> Unit
 ) {
     val context = LocalContext.current
-    val scrollState = rememberScrollState()
     var isExpandedDescription by remember { mutableStateOf(false) }
-    var selectedTab by remember { mutableStateOf(0) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(scrollState)
-            .padding(bottom = 24.dp)
-    ) {
-        // --- CARRUSEL DE IMÁGENES (componente compartido) ---
-        PhotoGallery(
-            images = pub.imagenes,
-            imageUrls = pub.imageUrls,
+    // Solo se muestran los datos que sí tiene el inmueble (nada de "0 baños")
+    val datos = listOfNotNull(
+        pub.metrosCuadrados.takeIf { it > 0 }?.let { R.drawable.ic_regla_medicion to "$it m²" },
+        pub.recamaras.takeIf { it > 0 }?.let { R.drawable.ic_habitaciones to stringResource(R.string.property_bedrooms_format, it) },
+        pub.banos.takeIf { it > 0 }?.let { R.drawable.ic_bathrooms to stringResource(R.string.property_bathrooms_format, it) },
+        pub.cocheras.takeIf { it > 0 }?.let { R.drawable.ic_cocheras to stringResource(R.string.property_garages_format, it) }
+    )
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(260.dp)
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Etiqueta para Vendedor ("Tu Publicación")
-            if (pub.esPropietario) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(12.dp)
-                        .background(MaterialTheme.nsantiagoColors.tagTuPublicacionBg, RoundedCornerShape(12.dp))
-                        .padding(horizontal = 10.dp, vertical = 4.dp)
-                ) {
+            // --- FOTOS ---
+            PhotoGallery(
+                images = pub.imagenes,
+                imageUrls = pub.imageUrls,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(260.dp)
+                    .clip(RoundedCornerShape(24.dp))
+            ) {
+                if (pub.esPropietario) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(12.dp)
+                            .background(MaterialTheme.nsantiagoColors.tagTuPublicacionBg, RoundedCornerShape(12.dp))
+                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.detail_your_listing),
+                            color = MaterialTheme.nsantiagoColors.tagTuPublicacionText,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
+            }
+
+            // --- TÍTULO, PRECIO Y DIRECCIÓN ---
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(24.dp))
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                val texto = MaterialTheme.colorScheme.onPrimaryContainer
+                val precio = String.format("%,.0f", pub.precio)
+                Text(pub.tipoPropiedad, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = texto)
+                Text(pub.titulo, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = texto)
+                Row(verticalAlignment = Alignment.Bottom) {
                     Text(
-                        text = stringResource(R.string.detail_your_listing),
-                        color = MaterialTheme.nsantiagoColors.tagTuPublicacionText,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium
+                        text = stringResource(
+                            if (pub.esRenta) R.string.detail_rent_price_format else R.string.property_price_format,
+                            precio
+                        ),
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = texto
+                    )
+                    if (pub.esRenta) {
+                        Text(
+                            text = stringResource(R.string.detail_per_month),
+                            fontSize = 13.sp,
+                            color = texto,
+                            modifier = Modifier.padding(start = 4.dp, bottom = 3.dp)
+                        )
+                    }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Outlined.LocationOn, contentDescription = null, tint = texto, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(pub.direccion, fontSize = 13.sp, color = texto)
+                }
+            }
+
+            // --- CARACTERÍSTICAS EN CUADROS ---
+            if (datos.isNotEmpty()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    datos.forEach { (icono, etiqueta) ->
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(16.dp))
+                                .padding(vertical = 12.dp, horizontal = 4.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Icon(
+                                painter = painterResource(icono),
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(22.dp)
+                            )
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(etiqueta, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurface)
+                        }
+                    }
+                }
+            }
+
+            // --- DESCRIPCIÓN ---
+            SeccionDetalle {
+                Text(
+                    text = pub.descripcion,
+                    fontSize = 14.sp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = if (isExpandedDescription || pub.esPropietario) Int.MAX_VALUE else 3
+                )
+                if (!pub.esPropietario && !isExpandedDescription) {
+                    Text(
+                        text = stringResource(R.string.detail_read_more),
+                        color = MaterialTheme.colorScheme.primary,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier
+                            .clickable { isExpandedDescription = true }
+                            .padding(vertical = 4.dp)
                     )
                 }
             }
-        }
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // --- PRECIO Y TIPO DE PROPIEDAD ---
-        Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-            if (pub.esPropietario) {
-                TipoPropiedadSection(pub.tipoPropiedad)
-                Spacer(modifier = Modifier.height(4.dp))
-                PrecioSection(pub.precio, pub.esRenta)
-            } else {
-                PrecioSection(pub.precio, pub.esRenta)
-                Spacer(modifier = Modifier.height(4.dp))
-                TipoPropiedadSection(pub.tipoPropiedad)
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Dirección
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Outlined.LocationOn,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(16.dp)
-                )
-                Spacer(modifier = Modifier.width(4.dp))
+            // --- MÁS DETALLES ---
+            SeccionDetalle {
                 Text(
-                    text = pub.direccion,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 13.sp
+                    text = stringResource(R.string.detail_more_details),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // --- FILA DE ESPECIFICACIONES ---
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                FeatureItem(iconRes = R.drawable.ic_regla_medicion, label = "${pub.metrosCuadrados} m²")
-                FeatureItem(iconRes = R.drawable.ic_habitaciones, label = stringResource(R.string.property_bedrooms_format, pub.recamaras))
-                FeatureItem(iconRes = R.drawable.ic_bathrooms, label = stringResource(R.string.property_bathrooms_format, pub.banos))
-                FeatureItem(iconRes = R.drawable.ic_cocheras, label = stringResource(R.string.property_garages_format, pub.cocheras))
-            }
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            // Título y Descripción
-            Text(
-                text = pub.titulo.uppercase(),
-                fontWeight = FontWeight.Bold,
-                fontSize = 15.sp,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            Spacer(modifier = Modifier.height(6.dp))
-
-            Text(
-                text = pub.descripcion,
-                fontSize = 13.sp,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = if (isExpandedDescription || pub.esPropietario) Int.MAX_VALUE else 3
-            )
-
-            if (!pub.esPropietario && !isExpandedDescription) {
-                Text(
-                    text = stringResource(R.string.detail_read_more),
-                    color = MaterialTheme.colorScheme.primary,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier
-                        .clickable { isExpandedDescription = true }
-                        .padding(vertical = 4.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            // Lista dinámica de características
-            Text(
-                text = stringResource(R.string.detail_more_details),
-                fontWeight = FontWeight.Bold,
-                fontSize = 15.sp,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Row(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.weight(1f)) {
-                    pub.caracteristicasColumna1.forEach { item ->
-                        Text(text = item, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-                Column(modifier = Modifier.weight(1f)) {
-                    pub.caracteristicasColumna2.forEach { item ->
-                        Text(text = item, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                (pub.caracteristicasColumna1 + pub.caracteristicasColumna2).forEach { item ->
+                    Row(modifier = Modifier.padding(top = 8.dp)) {
+                        Icon(
+                            Icons.Outlined.CheckCircle,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(item, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // Franja de reporte (solo Comprador)
+            // --- REPORTE (solo comprador) ---
             if (!pub.esPropietario) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -305,116 +315,67 @@ private fun DetailContent(
                         modifier = Modifier.clickable { onReportClick() }
                     )
                 }
-                Spacer(modifier = Modifier.height(16.dp))
             }
+        }
 
-            // Botones de Contacto
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+        // --- BOTONES DE CONTACTO (fijos abajo) ---
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            if (pub.telefonoVendedor.isNotBlank()) Button(
+                onClick = {
+                    val intent = Intent(Intent.ACTION_VIEW).apply {
+                        data = Uri.parse("https://api.whatsapp.com/send?phone=${pub.telefonoVendedor}&text=${Uri.encode(AppStrings.get(R.string.detail_whatsapp_message))}")
+                    }
+                    runCatching { context.startActivity(intent) }
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.nsantiagoColors.whatsappBtnBg,
+                    contentColor = MaterialTheme.nsantiagoColors.whatsappBtnText
+                ),
+                shape = RoundedCornerShape(28.dp),
+                modifier = Modifier.weight(1f)
             ) {
-                if (pub.telefonoVendedor.isNotBlank()) Button(
-                    onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW).apply {
-                            data = Uri.parse("https://api.whatsapp.com/send?phone=${pub.telefonoVendedor}&text=${Uri.encode(AppStrings.get(R.string.detail_whatsapp_message))}")
-                        }
-                        runCatching { context.startActivity(intent) }
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.nsantiagoColors.whatsappBtnBg,
-                        contentColor = MaterialTheme.nsantiagoColors.whatsappBtnText
-                    ),
-                    shape = RoundedCornerShape(28.dp),
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Icon(imageVector = Icons.Default.Phone, contentDescription = null, tint = MaterialTheme.nsantiagoColors.whatsappBtnText)
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = "WhatsApp", color = MaterialTheme.nsantiagoColors.whatsappBtnText, fontWeight = FontWeight.Bold)
-                }
+                Icon(imageVector = Icons.Default.Phone, contentDescription = null, tint = MaterialTheme.nsantiagoColors.whatsappBtnText)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(text = "WhatsApp", color = MaterialTheme.nsantiagoColors.whatsappBtnText, fontWeight = FontWeight.Bold)
+            }
 
-                if (pub.emailVendedor.isNotBlank()) Button(
-                    onClick = {
-                        val intent = Intent(Intent.ACTION_SENDTO).apply {
-                            data = Uri.parse("mailto:${pub.emailVendedor}")
-                            putExtra(Intent.EXTRA_SUBJECT, AppStrings.get(R.string.detail_email_subject, pub.titulo))
-                        }
-                        runCatching { context.startActivity(intent) }
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.nsantiagoColors.correoBtnBg,
-                        contentColor = MaterialTheme.nsantiagoColors.correoBtnText
-                    ),
-                    shape = RoundedCornerShape(28.dp),
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Icon(imageVector = Icons.Default.Email, contentDescription = null, tint = MaterialTheme.nsantiagoColors.correoBtnText)
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = stringResource(R.string.detail_email), color = MaterialTheme.nsantiagoColors.correoBtnText, fontWeight = FontWeight.Bold)
-                }
+            if (pub.emailVendedor.isNotBlank()) Button(
+                onClick = {
+                    val intent = Intent(Intent.ACTION_SENDTO).apply {
+                        data = Uri.parse("mailto:${pub.emailVendedor}")
+                        putExtra(Intent.EXTRA_SUBJECT, AppStrings.get(R.string.detail_email_subject, pub.titulo))
+                    }
+                    runCatching { context.startActivity(intent) }
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.nsantiagoColors.correoBtnBg,
+                    contentColor = MaterialTheme.nsantiagoColors.correoBtnText
+                ),
+                shape = RoundedCornerShape(28.dp),
+                modifier = Modifier.weight(1f)
+            ) {
+                Icon(imageVector = Icons.Default.Email, contentDescription = null, tint = MaterialTheme.nsantiagoColors.correoBtnText)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(text = stringResource(R.string.detail_email), color = MaterialTheme.nsantiagoColors.correoBtnText, fontWeight = FontWeight.Bold)
             }
         }
     }
 }
 
 @Composable
-private fun PrecioSection(precio: Double, esRenta: Boolean) {
-    Row(verticalAlignment = Alignment.Bottom) {
-        Text(
-            text = if (esRenta) stringResource(R.string.detail_rent_price_format, String.format("%,.0f", precio)) else stringResource(R.string.property_price_format, String.format("%,.0f", precio)),
-            fontWeight = FontWeight.Bold,
-            fontSize = 18.sp,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-        if (esRenta) {
-            Text(
-                text = stringResource(R.string.detail_per_month),
-                fontSize = 13.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 2.dp)
-            )
-        }
-    }
-}
-
-@Composable
-private fun TipoPropiedadSection(tipo: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(
-            painter = painterResource(id = R.drawable.ic_departamento),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(18.dp)
-        )
-        Spacer(modifier = Modifier.width(6.dp))
-        Text(text = tipo, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
-@Composable
-private fun FeatureItem(
-    iconRes: Int? = null,
-    vectorIcon: androidx.compose.ui.graphics.vector.ImageVector? = null,
-    label: String
-) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        if (iconRes != null) {
-            Icon(
-                painter = painterResource(id = iconRes),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(18.dp)
-            )
-        } else if (vectorIcon != null) {
-            Icon(
-                imageVector = vectorIcon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(18.dp)
-            )
-        }
-        Spacer(modifier = Modifier.width(4.dp))
-        Text(text = label, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
+private fun SeccionDetalle(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(16.dp))
+            .padding(16.dp),
+        content = content
+    )
 }
 
 @Composable
