@@ -28,7 +28,6 @@
     <string name="measure_applied_prefix">Medida aplicada: %s</string>
     <string name="closed_without_measure">Cerrado sin aplicar medida</string>
     <string name="attended_date_prefix">Atendido · %s</string>
-    <string name="default_web_client_id">424289712499-tcqb92huv82t8ggmnd1k8kcm2vaflu9g.apps.googleusercontent.com</string>
 
     <plurals name="pending_reports_subtitle">
         <item quantity="one">1 pendiente por revisar</item>
@@ -472,7 +471,6 @@
     <string name="signup_confirm_password_label">Confirmar contraseña</string>
     <string name="signup_send_code">Crear cuenta</string>
     <string name="common_or">o</string>
-    <string name="signup_continue_google">Continuar con Google</string>
     <string name="signup_verify_email">Verificar Correo</string>
     <string name="login_email_hint">email@domain.com</string>
     <string name="login_password_hint">***************</string>
@@ -822,7 +820,7 @@
     <string name="legal_terms_s3_title">Edad mínima (18 años)</string>
     <string name="legal_terms_s3_content">Para crear una cuenta y usar N\'Santiago debes tener al menos 18 años. Al registrarte, confirmas que cumples con esta edad. Si detectamos que una cuenta pertenece a una persona menor de edad, la suspenderemos y eliminaremos sus datos.</string>
     <string name="legal_terms_s4_title">Tu cuenta</string>
-    <string name="legal_terms_s4_content">• Los datos que das al registrarte deben ser verdaderos.\n• Verificamos tu correo y tu teléfono.\n• Puedes entrar con tu correo y tu contraseña, o con tu cuenta de Google.\n• Cuida tu contraseña. Eres responsable de lo que se haga con tu cuenta.</string>
+    <string name="legal_terms_s4_content">• Los datos que das al registrarte deben ser verdaderos.\n• Verificamos tu correo y tu teléfono.\n• Puedes entrar con tu correo y tu contraseña.\n• Cuida tu contraseña. Eres responsable de lo que se haga con tu cuenta.</string>
     <string name="legal_terms_s5_title">Reglas de conducta</string>
     <string name="legal_terms_s5_content">En N\'Santiago está prohibido:\n• publicar información falsa o engañosa;\n• subir contenido ofensivo;\n• cometer o intentar fraudes;\n• hacerte pasar por otra persona;\n• publicar un inmueble sin autorización de su propietario.\nTodo anuncio pasa por la revisión de un administrador antes de publicarse. Las fotos deben tomarse en el inmueble.</string>
     <string name="legal_terms_s6_title">Suspensión o eliminación de cuentas</string>
@@ -845,9 +843,9 @@
     <string name="legal_privacy_s1_title">Quién es responsable de tus datos</string>
     <string name="legal_privacy_s1_content">El responsable de tus datos personales es [NOMBRE DEL RESPONSABLE], con domicilio en [CIUDAD O DOMICILIO]. Puedes escribirnos a [CORREO DE CONTACTO].</string>
     <string name="legal_privacy_s2_title">Qué datos recolecta la app</string>
-    <string name="legal_privacy_s2_content">Solo recolectamos los datos que N\'Santiago necesita para funcionar.\n\nPara crear tu cuenta:\n• nombre y apellidos;\n• correo;\n• teléfono;\n• contraseña;\n• fecha de nacimiento.\n\nSi entras con Google: el nombre y el correo de tu cuenta de Google.\n\nDatos que tú agregas:\n• foto de perfil;\n• anuncios con sus fotos;\n• dirección y ubicación del inmueble;\n• datos de contacto de tus anuncios (nombre, teléfono y correo);\n• anuncios que guardas.\n\nUbicación: usamos la ubicación de tu celular al tomar las fotos de un anuncio y al usar el mapa. Solo la usamos en esos momentos.\n\nCámara: la usamos solo para que tomes las fotos del inmueble.\n\nPagos: al pagar un anuncio o elegir un plan, la app te muestra un formulario de pago de ejemplo. Los pagos son simulados: no se hace ningún cobro y no enviamos ni guardamos los datos de tu tarjeta. Te recomendamos no escribir datos de una tarjeta real.</string>
+    <string name="legal_privacy_s2_content">Solo recolectamos los datos que N\'Santiago necesita para funcionar.\n\nPara crear tu cuenta:\n• nombre y apellidos;\n• correo;\n• teléfono;\n• contraseña;\n• fecha de nacimiento.\n\nDatos que tú agregas:\n• foto de perfil;\n• anuncios con sus fotos;\n• dirección y ubicación del inmueble;\n• datos de contacto de tus anuncios (nombre, teléfono y correo);\n• anuncios que guardas.\n\nUbicación: usamos la ubicación de tu celular al tomar las fotos de un anuncio y al usar el mapa. Solo la usamos en esos momentos.\n\nCámara: la usamos solo para que tomes las fotos del inmueble.\n\nPagos: al pagar un anuncio o elegir un plan, la app te muestra un formulario de pago de ejemplo. Los pagos son simulados: no se hace ningún cobro y no enviamos ni guardamos los datos de tu tarjeta. Te recomendamos no escribir datos de una tarjeta real.</string>
     <string name="legal_privacy_s3_title">Para qué se usa cada dato</string>
-    <string name="legal_privacy_s3_content">• Nombre y apellidos: identificarte y mostrar quién publica un anuncio.\n• Correo: verificar tu cuenta, recuperarla si olvidas tu contraseña y permitir que otros usuarios te contacten cuando publicas.\n• Teléfono: verificar tu cuenta por SMS, recuperarla y permitir que otros usuarios te contacten por WhatsApp cuando publicas.\n• Contraseña: que puedas iniciar sesión.\n• Nombre y correo de Google: crear tu cuenta y que puedas entrar sin escribir contraseña.\n• Fecha de nacimiento: confirmar que tienes al menos 18 años.\n• Foto de perfil: mostrarla en tu cuenta.\n• Fotos del inmueble: mostrar tu anuncio.\n• Ubicación al tomar las fotos: comprobar que se tomaron en el inmueble y mostrarlo en el mapa.\n• Ubicación al usar el mapa: mostrarte los inmuebles cercanos.\n• Dirección del inmueble: indicar dónde está.\n• Anuncios guardados: que encuentres fácilmente lo que te interesa.</string>
+    <string name="legal_privacy_s3_content">• Nombre y apellidos: identificarte y mostrar quién publica un anuncio.\n• Correo: verificar tu cuenta, recuperarla si olvidas tu contraseña y permitir que otros usuarios te contacten cuando publicas.\n• Teléfono: verificar tu cuenta por SMS, recuperarla y permitir que otros usuarios te contacten por WhatsApp cuando publicas.\n• Contraseña: que puedas iniciar sesión.\n• Fecha de nacimiento: confirmar que tienes al menos 18 años.\n• Foto de perfil: mostrarla en tu cuenta.\n• Fotos del inmueble: mostrar tu anuncio.\n• Ubicación al tomar las fotos: comprobar que se tomaron en el inmueble y mostrarlo en el mapa.\n• Ubicación al usar el mapa: mostrarte los inmuebles cercanos.\n• Dirección del inmueble: indicar dónde está.\n• Anuncios guardados: que encuentres fácilmente lo que te interesa.</string>
     <string name="legal_privacy_s4_title">Qué se ve públicamente</string>
     <string name="legal_privacy_s4_content">Cuando publicas un anuncio, los demás usuarios pueden ver:\n• sus fotos;\n• la dirección y la ubicación del inmueble;\n• tus datos de contacto: nombre, teléfono y correo.\n\nSi no quieres que otras personas vean esta información, no publiques anuncios.</string>
     <string name="legal_privacy_s5_title">Con quién se comparte</string>

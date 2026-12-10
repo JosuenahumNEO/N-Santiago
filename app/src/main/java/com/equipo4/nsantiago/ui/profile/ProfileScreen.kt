@@ -19,8 +19,6 @@ import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.AdminPanelSettings
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -47,8 +45,6 @@ private enum class SettingSheetType { LANGUAGE, DARK_MODE }
 fun ProfileScreen(
     viewModel: ProfileViewModel = viewModel(),
     onMyListingsClick: () -> Unit = {},
-    onAccountClick: () -> Unit = {},
-    onAdminPanelClick: () -> Unit = {},
     onEditProfileClick: () -> Unit = {},
     onTermsClick: () -> Unit = {},
     onPrivacyClick: () -> Unit = {},
@@ -67,8 +63,6 @@ fun ProfileScreen(
         onLanguageSelected = viewModel::onLanguageSelected,
         onDarkModeSelected = viewModel::onDarkModeSelected,
         onMyListingsClick = onMyListingsClick,
-        onAccountClick = onAccountClick,
-        onAdminPanelClick = onAdminPanelClick,
         onEditProfileClick = onEditProfileClick,
         onTermsClick = onTermsClick,
         onPrivacyClick = onPrivacyClick,
@@ -83,8 +77,6 @@ fun ProfileContent(
     onLanguageSelected: (String) -> Unit = {},
     onDarkModeSelected: (Boolean) -> Unit = {},
     onMyListingsClick: () -> Unit = {},
-    onAccountClick: () -> Unit = {},
-    onAdminPanelClick: () -> Unit = {},
     onEditProfileClick: () -> Unit = {},
     onTermsClick: () -> Unit = {},
     onPrivacyClick: () -> Unit = {},
@@ -126,23 +118,11 @@ fun ProfileContent(
             if (uiState.showMyListings) {
                 ProfileRow(
                     Icons.Outlined.Verified, stringResource(R.string.profile_my_listings),
-                    showDivider = uiState.showAccountAdmin || uiState.showAdminPanel,
+                    showDivider = false,
                     onClick = onMyListingsClick
                 )
             }
-            if (uiState.showAccountAdmin) {
-                ProfileRow(
-                    Icons.Outlined.Settings, stringResource(R.string.profile_account_admin),
-                    showDivider = uiState.showAdminPanel, onClick = onAccountClick
-                )
-            }
-            if (uiState.showAdminPanel) {
-                ProfileRow(
-                    icon = Icons.Outlined.AdminPanelSettings,
-                    label = stringResource(R.string.profile_admin_panel),
-                    onClick = onAdminPanelClick
-                )
-            }
+
 
             SectionHeader(stringResource(R.string.profile_section_settings))
             SettingRow(
