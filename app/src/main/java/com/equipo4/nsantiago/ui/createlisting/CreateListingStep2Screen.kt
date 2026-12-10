@@ -46,7 +46,7 @@ import androidx.core.content.FileProvider
 import coil.compose.AsyncImage
 import com.equipo4.nsantiago.R
 import com.equipo4.nsantiago.ui.common.NSantiagoBottomBar
-import com.equipo4.nsantiago.ui.home.filter.ALL_COLONIAS
+import com.equipo4.nsantiago.ui.home.filter.COLONIA_PERMITIDA
 import com.equipo4.nsantiago.ui.theme.NoticeTone
 import com.equipo4.nsantiago.ui.theme.noticeColors
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -389,10 +389,10 @@ fun CreateListingStep2Screen(
                             placeholder = stringResource(R.string.create_listing_select),
                             expanded = coloniaOpen,
                             isError = coloniaMissing,
-                            onClick = { coloniaOpen = !coloniaOpen }
+                            onClick = { if (!state.outOfZone) coloniaOpen = !coloniaOpen }
                         )
                         if (coloniaOpen) {
-                            SingleChoicePanel(ALL_COLONIAS, state.locationColonia) { c ->
+                            SingleChoicePanel(listOf(COLONIA_PERMITIDA), state.locationColonia) { c ->
                                 viewModel.setLocationColonia(c)
                                 coloniaManual = true
                                 coloniaOpen = false
@@ -400,7 +400,10 @@ fun CreateListingStep2Screen(
                         }
                         if (coloniaMissing) {
                             Text(
-                                stringResource(R.string.create_listing_colonia_not_found),
+                                stringResource(
+                                    if (state.outOfZone) R.string.create_listing_only_santiago
+                                    else R.string.create_listing_colonia_not_found
+                                ),
                                 style = MaterialTheme.typography.bodySmall, color = cs.error
                             )
                         } else if (coloniaManual) {

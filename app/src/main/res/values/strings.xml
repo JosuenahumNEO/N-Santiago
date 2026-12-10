@@ -899,4 +899,5 @@
     <string name="listing_type_room">Cuarto</string>
     <string name="property_short_room">Cuarto</string>
     <string name="create_listing_sub_rent_room">Cuarto en renta sin amueblar</string>
+    <string name="create_listing_only_santiago">Solo se pueden publicar cuartos en Santiago. Esta ubicación está en otra colonia.</string>
 </resources>

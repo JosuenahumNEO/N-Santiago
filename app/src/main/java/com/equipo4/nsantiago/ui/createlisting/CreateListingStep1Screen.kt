@@ -21,7 +21,7 @@ import com.equipo4.nsantiago.R
 import com.equipo4.nsantiago.domain.model.ListingType
 import com.equipo4.nsantiago.domain.model.PropertyType
 import com.equipo4.nsantiago.ui.common.NSantiagoBottomBar
-import com.equipo4.nsantiago.ui.home.filter.ALL_COLONIAS
+import com.equipo4.nsantiago.ui.home.filter.COLONIA_PERMITIDA
 
 @Composable
 fun CreateListingStep1Screen(
@@ -212,7 +212,7 @@ private fun FieldsCard(state: CreateListingState, vm: CreateListingViewModel) {
                     onClick = { toggle("colonia") }
                 )
                 if (openKey == "colonia") {
-                    SingleChoicePanel(ALL_COLONIAS, state.colonia) { c ->
+                    SingleChoicePanel(listOf(COLONIA_PERMITIDA), state.colonia) { c ->
                         vm.update("colonia") { it.copy(colonia = c) }
                         openKey = null
                     }

@@ -900,4 +900,5 @@
     <string name="listing_type_room">Room</string>
     <string name="property_short_room">Room</string>
     <string name="create_listing_sub_rent_room">Unfurnished room for rent</string>
+    <string name="create_listing_only_santiago">Only rooms in Santiago can be published. This location is in another neighborhood.</string>
 </resources>

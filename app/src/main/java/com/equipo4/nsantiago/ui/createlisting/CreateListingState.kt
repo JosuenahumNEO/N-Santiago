@@ -39,6 +39,7 @@ data class CreateListingState(
     val streetNumber: String = "",
     val postalCode: String = "",
     val locationColonia: String? = null,      // colonia según la ubicación de la foto (manda sobre la del Paso 1)
+    val outOfZone: Boolean = false,           // la ubicación está en una colonia que no es Santiago
     val locationConfirmed: Boolean = false,
     val locationLoading: Boolean = false,
     val locationError: Boolean = false,

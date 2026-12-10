@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.equipo4.nsantiago.domain.model.ListingType
 import com.equipo4.nsantiago.domain.model.PropertyType
 import com.equipo4.nsantiago.ui.home.filter.ALL_COLONIAS
+import com.equipo4.nsantiago.ui.home.filter.COLONIA_PERMITIDA
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -85,6 +86,7 @@ class CreateListingViewModel(application: Application) : AndroidViewModel(applic
                     photos = left, latitude = null, longitude = null,
                     street = "", streetNumber = "", postalCode = "",
                     locationColonia = null,
+                    outOfZone = false,
                     locationConfirmed = false, locationLoading = false, locationError = false
                 )
             } else s.copy(photos = left)
@@ -115,7 +117,9 @@ class CreateListingViewModel(application: Application) : AndroidViewModel(applic
         val a = LocationHelper.reverseGeocode(app, lat, lng)
         // Se intenta reconocer la colonia con todos los hints del geocoder.
         // Si no hay coincidencia confiable, queda en null y la pantalla pide elegirla a mano.
-        val matched = a?.let { ColoniaMatcher.match(it.hints, ALL_COLONIAS) }
+        val detected = a?.let { ColoniaMatcher.match(it.hints, ALL_COLONIAS) }
+        val outOfZone = detected != null && detected != COLONIA_PERMITIDA
+        val matched = detected.takeIf { it == COLONIA_PERMITIDA }
         _state.update {
             if (it.photos.isEmpty()) it   // el usuario borró todas las fotos mientras cargaba
             else it.copy(
@@ -124,6 +128,7 @@ class CreateListingViewModel(application: Application) : AndroidViewModel(applic
                 streetNumber = a?.number.orEmpty(),
                 postalCode = a?.postalCode.orEmpty(),
                 locationColonia = matched,
+                outOfZone = outOfZone,
                 colonia = matched ?: it.colonia,
                 locationConfirmed = false, locationLoading = false, locationError = false
             )

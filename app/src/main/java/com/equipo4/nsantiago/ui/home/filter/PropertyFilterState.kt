@@ -68,7 +68,11 @@ object PropertyFilterManager {
     }
 }
 
+/** Única colonia en la que se permite publicar. */
+const val COLONIA_PERMITIDA = "Santiago"
+
 val ALL_COLONIAS = listOf(
+    COLONIA_PERMITIDA,
     "Las Hadas",
     "Club Santiago",
     "Miramar",
