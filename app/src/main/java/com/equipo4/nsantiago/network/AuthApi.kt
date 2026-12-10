@@ -1,7 +1,5 @@
 package com.equipo4.nsantiago.network
 
-import com.equipo4.nsantiago.data.remote.dto.GoogleAuthRequestDto
-import com.equipo4.nsantiago.data.remote.dto.GoogleAuthResponseDto
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -89,12 +87,6 @@ interface AuthApi {
 
     @POST("api/v1/auth/login")
     suspend fun login(@Body request: LoginRequest): Response<LoginResponse>
-
-    // Endpoint para iniciar sesión / registrar con Google
-    @POST("api/v1/auth/google")
-    suspend fun loginWithGoogle(
-        @Body request: GoogleAuthRequestDto
-    ): Response<GoogleAuthResponseDto>
 
     // 1. Solicitar código de 6 dígitos al correo (Brevo)
     @POST("api/v1/auth/solicitar-codigo-correo")

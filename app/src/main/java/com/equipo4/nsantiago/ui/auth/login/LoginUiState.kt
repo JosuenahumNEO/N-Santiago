@@ -9,7 +9,6 @@ data class LoginUiState(
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
     val isSuccess: Boolean = false,
-    val googleSuccessMessage: String? = null
 ) {
     // Modo demostración: el acceso no requiere validar credenciales reales.
     val isFormValid: Boolean

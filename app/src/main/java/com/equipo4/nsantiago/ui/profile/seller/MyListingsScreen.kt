@@ -37,7 +37,7 @@ import coil.compose.AsyncImage
 private val TextDark = Color(0xFF1F2937)
 private val SubtitleGray = Color(0xFF6B7280)
 private val AvatarBg = Color(0xFFE0F2FE)
-private val PrimaryButtonBg = Color(0xFF6C8DAE)
+private val PrimaryButtonBg = Color(0xFFEE6A2B)
 
 @Composable
 fun MyListingsScreen(

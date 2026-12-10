@@ -851,7 +851,7 @@
     <string name="legal_privacy_s4_title">Qué se ve públicamente</string>
     <string name="legal_privacy_s4_content">Cuando publicas un anuncio, los demás usuarios pueden ver:\n• sus fotos;\n• la dirección y la ubicación del inmueble;\n• tus datos de contacto: nombre, teléfono y correo.\n\nSi no quieres que otras personas vean esta información, no publiques anuncios.</string>
     <string name="legal_privacy_s5_title">Con quién se comparte</string>
-    <string name="legal_privacy_s5_content">No vendemos tus datos. Solo usamos servicios externos para que la app funcione:\n• Google Firebase: verificación de tu teléfono por SMS y entrar con Google.\n• Google Maps: mostrar el mapa.\n• Railway: servidores donde se guardan los datos. Pueden estar fuera de México.\n• Brevo: envío de los correos con tu código de verificación.</string>
+    <string name="legal_privacy_s5_content">No vendemos tus datos. Solo usamos servicios externos para que la app funcione:\n• Google Firebase: verificación de tu teléfono por SMS.\n• Google Maps: mostrar el mapa.\n• Railway: servidores donde se guardan los datos. Pueden estar fuera de México.\n• Brevo: envío de los correos con tu código de verificación.</string>
     <string name="legal_privacy_s6_title">Protección y tiempo de conservación</string>
     <string name="legal_privacy_s6_content">• Tu contraseña se guarda cifrada. Nadie puede verla, ni el equipo de N\'Santiago.\n• El acceso a los datos es limitado.\n• Guardamos tus datos mientras tu cuenta esté activa, y 30 días más después de que pidas eliminarla.</string>
     <string name="legal_privacy_s7_title">Derechos ARCO</string>

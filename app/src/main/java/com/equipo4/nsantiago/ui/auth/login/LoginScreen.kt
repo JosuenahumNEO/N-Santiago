@@ -59,13 +59,6 @@ fun LoginScreen(
     onLoginSuccess: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val context = LocalContext.current
-
-    LaunchedEffect(uiState.googleSuccessMessage) {
-        uiState.googleSuccessMessage?.let { message ->
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-        }
-    }
 
     LaunchedEffect(uiState.isSuccess) {
         if (uiState.isSuccess) {
@@ -79,7 +72,6 @@ fun LoginScreen(
         onPasswordChange = viewModel::onPasswordChanged,
         onTogglePasswordVisibility = viewModel::togglePasswordVisibility,
         onLoginClick = viewModel::onLoginClicked,
-        onGoogleLoginClick = { viewModel.onGoogleLoginClicked(context) },
         onForgotPasswordClick = onNavigateToForgotPassword,
         onRegisterClick = onNavigateToRegister
     )
@@ -92,7 +84,6 @@ private fun LoginContent(
     onPasswordChange: (String) -> Unit,
     onTogglePasswordVisibility: () -> Unit,
     onLoginClick: () -> Unit,
-    onGoogleLoginClick: () -> Unit,
     onForgotPasswordClick: () -> Unit,
     onRegisterClick: () -> Unit
 ) {
@@ -270,52 +261,6 @@ private fun LoginContent(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(18.dp))
-
-                // Divisor "o continúa con"
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    HorizontalDivider(modifier = Modifier.weight(1f), color = cs.outlineVariant)
-                    Text(
-                        text = "o continúa con",
-                        fontSize = 12.sp,
-                        color = cs.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 12.dp)
-                    )
-                    HorizontalDivider(modifier = Modifier.weight(1f), color = cs.outlineVariant)
-                }
-
-                Spacer(modifier = Modifier.height(18.dp))
-
-                // Botón Google (borde gris, fondo blanco)
-                OutlinedButton(
-                    onClick = onGoogleLoginClick,
-                    enabled = !uiState.isLoading,
-                    shape = RoundedCornerShape(28.dp),
-                    border = BorderStroke(1.dp, cs.outline),
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        containerColor = cs.surface,
-                        contentColor = cs.onSurface
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(50.dp)
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_google),
-                        contentDescription = "Logo Google",
-                        modifier = Modifier.size(22.dp)
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Text(
-                        text = "Google",
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium
-                    )
-                }
-
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Text(
@@ -348,7 +293,6 @@ fun LoginScreenPreview() {
         onPasswordChange = {},
         onTogglePasswordVisibility = {},
         onLoginClick = {},
-        onGoogleLoginClick = {},
         onForgotPasswordClick = {},
         onRegisterClick = {}
     )

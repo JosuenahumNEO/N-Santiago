@@ -851,7 +851,7 @@
     <string name="legal_privacy_s4_title">What is visible publicly</string>
     <string name="legal_privacy_s4_content">When you publish a listing, other users can see:\n• its photos;\n• the address and location of the property;\n• your contact info: name, phone, and email.\n\nIf you do not want other people to see this information, do not publish listings.</string>
     <string name="legal_privacy_s5_title">Who it is shared with</string>
-    <string name="legal_privacy_s5_content">We do not sell your data. We only use third-party services for the app to function:\n• Google Firebase: phone verification via SMS and Google sign-in.\n• Google Maps: displaying the map.\n• Railway: servers where data is stored. They may be located outside Mexico.\n• Brevo: sending emails with your verification code.</string>
+    <string name="legal_privacy_s5_content">We do not sell your data. We only use third-party services for the app to function:\n• Google Firebase: phone verification via SMS.\n• Google Maps: displaying the map.\n• Railway: servers where data is stored. They may be located outside Mexico.\n• Brevo: sending emails with your verification code.</string>
     <string name="legal_privacy_s6_title">Protection and retention period</string>
     <string name="legal_privacy_s6_content">• Your password is saved encrypted. No one can see it, not even the N\'Santiago team.\n• Access to data is limited.\n• We keep your data while your account is active, and for 30 days after you request account deletion.</string>
     <string name="legal_privacy_s7_title">ARCO rights</string>

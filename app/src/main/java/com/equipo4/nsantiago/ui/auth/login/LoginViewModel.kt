@@ -17,7 +17,6 @@ import org.json.JSONObject
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
 import android.content.Context
-import com.equipo4.nsantiago.data.remote.GoogleAuthManager
 import com.equipo4.nsantiago.data.repository.AuthRepository
 
 import com.equipo4.nsantiago.util.AppStrings
@@ -131,79 +130,6 @@ class LoginViewModel(
             403 -> AppStrings.get(R.string.login_error_403)
             429 -> AppStrings.get(R.string.login_error_429)
             else -> AppStrings.get(R.string.error_unexpected_retry)
-        }
-    }
-
-    fun onGoogleLoginClicked(context: Context) {
-        viewModelScope.launch {
-            _uiState.update {
-                it.copy(
-                    isLoading = true,
-                    errorMessage = null,
-                    googleSuccessMessage = null
-                )
-            }
-
-            val googleAuthManager = GoogleAuthManager(context)
-            val result = googleAuthManager.getFirebaseIdToken()
-
-            result.fold(
-                onSuccess = { firebaseToken ->
-                    if (firebaseToken == null) {
-                        _uiState.update { it.copy(isLoading = false) }
-                        return@fold
-                    }
-                    viewModelScope.launch {
-                        val result = authRepository.loginWithGoogle(firebaseToken)
-                        result.fold(
-                            onSuccess = { googleResult ->
-                                if (googleResult.status == "SUCCESS" &&
-                                    !googleResult.sessionToken.isNullOrBlank()
-                                ) {
-                                    sessionManager.saveSession(
-                                        token = googleResult.sessionToken,
-                                        userId = googleResult.userId?.toIntOrNull() ?: 0,
-                                        nombre = googleResult.email.orEmpty(),
-                                        rol = "VENDEDOR",
-                                        correo = googleResult.email.orEmpty()
-                                    )
-                                    _uiState.update {
-                                        it.copy(
-                                            isLoading = false,
-                                            isSuccess = true,
-                                            googleSuccessMessage = "Inicio con Google completado"
-                                        )
-                                    }
-                                } else {
-                                    _uiState.update {
-                                        it.copy(
-                                            isLoading = false,
-                                            errorMessage = "Tu cuenta de Google necesita completar el registro en la aplicación."
-                                        )
-                                    }
-                                }
-                            },
-                            onFailure = { error ->
-                                _uiState.update {
-                                    it.copy(
-                                        isLoading = false,
-                                        errorMessage = error.message
-                                            ?: "No se pudo iniciar sesión con Google."
-                                    )
-                                }
-                            }
-                        )
-                    }
-                },
-                onFailure = { error ->
-                    _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            errorMessage = error.message ?: "No se pudo iniciar sesión con Google. Inténtalo de nuevo."
-                        )
-                    }
-                }
-            )
         }
     }
 }

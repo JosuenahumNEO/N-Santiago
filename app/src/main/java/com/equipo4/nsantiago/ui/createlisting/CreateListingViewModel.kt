@@ -14,6 +14,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
+import com.google.gson.Gson
+import com.equipo4.nsantiago.network.CuartoEnvio
+import okhttp3.RequestBody.Companion.toRequestBody
 import com.equipo4.nsantiago.data.local.SessionManager
 import com.equipo4.nsantiago.di.NetworkModule
 import com.equipo4.nsantiago.network.CrearPublicacionRequest
@@ -166,47 +169,37 @@ class CreateListingViewModel(application: Application) : AndroidViewModel(applic
             _state.update { it.copy(submitting = true, sendError = null) }
             try {
                 val s = _state.value
-                val request = CrearPublicacionRequest(
-                    titulo = s.title,
-                    descripcion = s.description,
-                    reglas = s.rules.takeIf { it.isNotBlank() },
-                    precio = s.price.toDoubleOrNull() ?: 0.0,
-                    modalidad = if (s.isRent) "Renta" else "Venta",
-                    tipo = s.propertyType?.name ?: "CASA",
-                    calle = s.street,
-                    numero = s.streetNumber,
-                    colonia = s.locationColonia ?: s.colonia.orEmpty(),
-                    codigoPostal = s.postalCode.takeIf { it.isNotBlank() },
-                    latitud = s.latitude,
-                    longitud = s.longitude,
-                    superficie = s.area.toIntOrNull(),
-                    usoSuelo = s.landUse?.name,
-                    dormitorios = s.bedrooms,
-                    banos = s.bathrooms,
-                    cochera = s.parking,
-                    piso = s.floor,
-                    niveles = s.levels,
-                    amueblado = s.furnished,
-                    mascotas = s.petsAllowed,
-                    elevador = s.elevator,
-                    patio = s.garden
+                val datosJson = Gson().toJson(
+                    CuartoEnvio(
+                        titulo = s.title,
+                        descripcion = s.description,
+                        reglas = s.rules.takeIf { it.isNotBlank() },
+                        precio = s.price.toLongOrNull() ?: 0L,
+                        modalidad = "Renta",
+                        calle = s.street,
+                        numero = s.streetNumber,
+                        colonia = s.locationColonia ?: s.colonia.orEmpty(),
+                        codigoPostal = s.postalCode.takeIf { it.isNotBlank() },
+                        latitud = s.latitude ?: 0.0,
+                        longitud = s.longitude ?: 0.0,
+                        mascotas = s.petsAllowed,
+                        elevador = s.elevator
+                    )
                 )
-                val response = api.crear(request)
+                val datosPart = MultipartBody.Part.createFormData(
+                    "datos", null, datosJson.toRequestBody("application/json".toMediaTypeOrNull())
+                )
+                val fotosParts = s.photos.mapIndexedNotNull { index, path ->
+                    val file = File(path)
+                    if (!file.exists()) null
+                    else MultipartBody.Part.createFormData(
+                        "fotos", "cuarto_$index.jpg",
+                        file.asRequestBody("image/jpeg".toMediaTypeOrNull())
+                    )
+                }
+                val response = api.crearCuarto(datosPart, fotosParts)
                 val created = response.body()
                 if (response.isSuccessful && created != null) {
-                    s.photos.forEachIndexed { index, path ->
-                        val file = File(path)
-                        if (file.exists()) {
-                            val mediaType = "image/jpeg".toMediaTypeOrNull()
-                            val body = file.asRequestBody(mediaType)
-                            val part = MultipartBody.Part.createFormData(
-                                "foto",
-                                "publicacion_$index.jpg",
-                                body
-                            )
-                            api.subirFoto(created.id, part)
-                        }
-                    }
                     _state.update { it.copy(submitting = false, submitted = true) }
                 } else {
                     val raw = response.errorBody()?.string().orEmpty()

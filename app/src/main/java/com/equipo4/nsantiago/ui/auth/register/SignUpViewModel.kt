@@ -7,7 +7,6 @@ import androidx.lifecycle.viewModelScope
 import com.equipo4.nsantiago.R
 import com.equipo4.nsantiago.data.local.SessionManager
 import com.equipo4.nsantiago.data.model.RegistroTemporal
-import com.equipo4.nsantiago.data.remote.GoogleAuthManager
 import com.equipo4.nsantiago.di.NetworkModule
 import com.equipo4.nsantiago.network.AuthApi
 import com.equipo4.nsantiago.network.RequestCodigoCorreo
@@ -52,42 +51,6 @@ class SignUpViewModel(
 
     fun onTermsAcceptedChanged(isAccepted: Boolean) {
         _uiState.update { it.copy(isTermsAccepted = isAccepted, showTermsError = false) }
-    }
-
-    /**
-     * Entregable 1: Inicia la autenticación de Google desde la pantalla de Registro
-     */
-    fun onGoogleLoginClicked(context: Context) {
-        viewModelScope.launch {
-            _uiState.update {
-                it.copy(
-                    isLoading = true,
-                    emailErrorMessage = null,
-                    googleSuccessMessage = null
-                )
-            }
-
-            val googleAuthManager = GoogleAuthManager(context)
-            val result = googleAuthManager.getFirebaseIdToken()
-
-            result.fold(
-                onSuccess = { firebaseToken ->
-                    _uiState.update { it.copy(isLoading = false) }
-                    if (firebaseToken != null) {
-                        // Requisito Entregable 1: Mostrar mensaje temporal al obtener el token
-                        _uiState.update { it.copy(googleSuccessMessage = "Cuenta de Google lista") }
-                    }
-                },
-                onFailure = { error ->
-                    _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            emailErrorMessage = error.message ?: "No se pudo iniciar sesión con Google. Inténtalo de nuevo."
-                        )
-                    }
-                }
-            )
-        }
     }
 
     fun onSubmitForm() {

@@ -91,12 +91,6 @@ fun SignUpScreen(
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
 
-    LaunchedEffect(uiState.googleSuccessMessage) {
-        uiState.googleSuccessMessage?.let { message ->
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-        }
-    }
-
     BackHandler(enabled = uiState.step == SignUpStep.OTP_VERIFICATION) {
         viewModel.onBackToForm()
     }
@@ -109,7 +103,6 @@ fun SignUpScreen(
             onConfirmPasswordChange = viewModel::onConfirmPasswordChanged,
             onTermsAcceptedChange = viewModel::onTermsAcceptedChanged,
             onSubmit = viewModel::onSubmitForm,
-            onGoogleLoginClick = { viewModel.onGoogleLoginClicked(context) },
             onNavigateToLogin = onNavigateToLogin,
             onNavigateToTerms = onNavigateToTerms,
             onNavigateToPrivacy = onNavigateToPrivacy
@@ -138,7 +131,6 @@ private fun SignUpFormContent(
     onConfirmPasswordChange: (String) -> Unit,
     onTermsAcceptedChange: (Boolean) -> Unit,
     onSubmit: () -> Unit,
-    onGoogleLoginClick: () -> Unit,
     onNavigateToLogin: () -> Unit,
     onNavigateToTerms: () -> Unit,
     onNavigateToPrivacy: () -> Unit
@@ -337,43 +329,6 @@ private fun SignUpFormContent(
                     )
                 } else {
                     Text(stringResource(R.string.signup_send_code), fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                }
-            }
-
-            Spacer(modifier = Modifier.height(18.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                HorizontalDivider(modifier = Modifier.weight(1f), color = cs.outlineVariant)
-                Text(stringResource(R.string.common_or), fontSize = 14.sp, color = cs.onSurfaceVariant, modifier = Modifier.padding(horizontal = 12.dp))
-                HorizontalDivider(modifier = Modifier.weight(1f), color = cs.outlineVariant)
-            }
-
-            Spacer(modifier = Modifier.height(18.dp))
-
-            // Botón "Continuar con Google"
-            Button(
-                onClick = onGoogleLoginClick,
-                enabled = !uiState.isLoading,
-                shape = RoundedCornerShape(28.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = cs.surfaceVariant,
-                    contentColor = cs.onSurface
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(40.dp)
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_google),
-                        contentDescription = "Google",
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(R.string.signup_continue_google), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = cs.onSurface)
                 }
             }
 
